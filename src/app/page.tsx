@@ -13,6 +13,7 @@ const PressMentionSection = dynamic(
 const TaglineReveal = dynamic(() => import("@/components/TaglineReveal"));
 const AboutUsSection = dynamic(() => import("@/components/AboutUsSection"));
 const TrainersSection = dynamic(() => import("@/components/TrainersSection"));
+const PhotosSection = dynamic(() => import("@/components/PhotosSection"));
 const FaqSection = dynamic(() => import("@/components/FaqSection"));
 const FirstTrainingCta = dynamic(() => import("@/components/FirstTrainingCta"));
 
@@ -155,6 +156,7 @@ export default function Home() {
         <AboutUsSection />
         <StickyFeatures />
         <TrainersSection />
+        <PhotosSection />
         <FaqSection limit={5} />
         <FirstTrainingCta
           description="Vraag een proefles aan. Ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."

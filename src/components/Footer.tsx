@@ -14,6 +14,7 @@ const TRAINING_LINKS = [
   { name: "Training in Velden", href: "/voetbaltraining-velden" },
   { name: "Training in Venlo", href: "/voetbaltraining-venlo" },
   { name: "Over ons", href: "/over-ons" },
+  { name: "Foto's", href: "/fotos" },
   { name: "Veelgestelde vragen", href: "/faq" },
   { name: "Blog", href: "/blog" },
 ];

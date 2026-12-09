@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/proefles-aanvragen",
     "/faq",
     "/over-ons",
+    "/fotos",
     "/contact",
     "/mini-voetbalschool",
     "/inschrijven",

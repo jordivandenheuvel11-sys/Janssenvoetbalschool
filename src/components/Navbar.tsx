@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/trainingen", label: "Wanneer trainen" },
   { href: "/pakketten", label: "Pakketten" },
   { href: "/over-ons", label: "Over ons" },
+  { href: "/fotos", label: "Foto's" },
 ];
 
 export default function Navbar() {

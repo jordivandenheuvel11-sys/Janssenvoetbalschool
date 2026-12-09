@@ -18,7 +18,7 @@ const GallerySection = () => {
   return (
     <section id="gallery" style={{
       padding: '120px 0', // Remove horizontal padding for full-width scroll
-      backgroundColor: '#ffffff',
+      backgroundColor: '#000000',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -58,7 +58,7 @@ const GallerySection = () => {
           fontWeight: '700',
           letterSpacing: '0.02em',
           lineHeight: '1.1',
-          color: '#0f0f0f'
+          color: '#f4f4f4'
         }}>
           In actie op het veld.
         </h2>

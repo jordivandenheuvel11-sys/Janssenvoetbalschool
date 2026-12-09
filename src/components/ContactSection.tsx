@@ -238,7 +238,7 @@ const ContactSection = ({
             marginTop: '12px',
             padding: '20px',
             borderRadius: 'var(--radius)',
-            backgroundColor: '#ffffff',
+            backgroundColor: '#000000',
             color: '#0a0a0a',
             fontSize: '16px',
             fontWeight: '800',

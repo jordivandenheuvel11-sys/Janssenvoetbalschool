@@ -98,8 +98,8 @@ export default function MiniVoetbalschoolPage() {
       {/* Intro + foto */}
       <section
         style={{
-          backgroundColor: "#ffffff",
-          color: "#0f0f0f",
+          backgroundColor: "#000000",
+          color: "#f4f4f4",
           display: "flex",
           flexWrap: "wrap",
           position: "relative",
@@ -151,7 +151,7 @@ export default function MiniVoetbalschoolPage() {
               style={{
                 fontSize: "18px",
                 lineHeight: 1.75,
-                color: "#4a4a4a",
+                color: "#b5b5b5",
                 fontWeight: 500,
                 margin: 0,
               }}
@@ -176,7 +176,7 @@ export default function MiniVoetbalschoolPage() {
               <article key={item.label} className="faq-row">
                 <h3 className="heading-5">{item.value}</h3>
                 <p className="body-3 muted">
-                  <span className="caption-3" style={{ display: "block", color: "var(--accent)", marginBottom: 8 }}>
+                  <span className="caption-3" style={{ display: "block", color: "var(--accent-ink)", marginBottom: 8 }}>
                     {item.label}
                   </span>
                   {item.detail}
@@ -188,23 +188,15 @@ export default function MiniVoetbalschoolPage() {
       </section>
 
       {/* Gallery */}
-      <section style={{ backgroundColor: "#ffffff", padding: "100px 24px 80px", position: "relative", zIndex: 20 }}>
+      <section style={{ backgroundColor: "#000000", padding: "100px 24px 80px", position: "relative", zIndex: 20 }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "56px" }}>
             <p className="eyebrow">Sfeerimpressie</p>
             <h2 className="heading-3" style={{ marginBottom: 16 }}>
               Training bij Janssen
             </h2>
-            <p
-              style={{
-                margin: "0 auto",
-                maxWidth: "520px",
-                fontSize: "17px",
-                color: "#5b5c5e",
-                lineHeight: 1.65,
-              }}
-            >
-              Een kijkje bij onze trainingen: aandacht, energie en het plezier van het spel.
+            <p className="body-2 muted" style={{ margin: "0 auto", maxWidth: "520px" }}>
+              Een kijkje bij de trainingen: aandacht, energie en het plezier van het spel.
             </p>
           </div>
 

@@ -15,7 +15,7 @@ export default function TrainersSection({
   eyebrow = "Over ons",
   heading = "Aangenaam.",
   intro = "Jelte, Rik en Wout. Het team achter de trainingen op Sportpark Theo Lommen.",
-  background = "#ffffff",
+  background = "#000000",
   topPadding = false,
   asPageTitle = false,
 }: TrainersSectionProps) {

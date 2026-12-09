@@ -247,7 +247,7 @@ export default function ContactModal({
 
         {status !== "success" && (
           <div style={{ marginBottom: "24px", paddingRight: "36px" }}>
-            <p className="caption-3" style={{ color: "var(--accent)" }}>
+            <p className="caption-3" style={{ color: "var(--accent-ink)" }}>
               Stap {Math.min(step, TOTAL_STEPS)} van {TOTAL_STEPS}
             </p>
             <div
@@ -279,7 +279,8 @@ export default function ContactModal({
               id={titleId}
               style={{
                 margin: "0 0 8px",
-                fontSize: "clamp(1.5rem, 4vw, 1.85rem)",
+                fontSize: "1.875rem",
+                lineHeight: "2.25rem",
                 fontWeight: 700,
                 letterSpacing: "0.015em",
               }}
@@ -359,7 +360,8 @@ export default function ContactModal({
               id={titleId}
               style={{
                 margin: "0 0 8px",
-                fontSize: "clamp(1.5rem, 4vw, 1.85rem)",
+                fontSize: "1.875rem",
+                lineHeight: "2.25rem",
                 fontWeight: 700,
                 letterSpacing: "0.015em",
               }}
@@ -468,7 +470,8 @@ export default function ContactModal({
               id={titleId}
               style={{
                 margin: "0 0 8px",
-                fontSize: "clamp(1.5rem, 4vw, 1.85rem)",
+                fontSize: "1.875rem",
+                lineHeight: "2.25rem",
                 fontWeight: 700,
                 letterSpacing: "0.015em",
               }}
@@ -564,7 +567,8 @@ export default function ContactModal({
               id={titleId}
               style={{
                 margin: "8px 0 12px",
-                fontSize: "clamp(1.5rem, 4vw, 1.85rem)",
+                fontSize: "1.875rem",
+                lineHeight: "2.25rem",
                 fontWeight: 700,
                 letterSpacing: "0.015em",
               }}

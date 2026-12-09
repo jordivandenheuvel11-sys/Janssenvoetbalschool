@@ -38,7 +38,7 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <main style={{ paddingTop: "100px", backgroundColor: "#ffffff" }}>
+      <main style={{ paddingTop: "100px", backgroundColor: "#000000" }}>
         <FaqSection showFooterLink={false} />
       </main>
     </>

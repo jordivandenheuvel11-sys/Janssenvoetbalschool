@@ -67,13 +67,13 @@ const h2: CSSProperties = {
   letterSpacing: "-0.02em",
   lineHeight: "2.25rem",
   margin: "0 0 16px",
-  color: "#f4f4f4",
+  color: "#1a1a1b",
 };
 
 const p: CSSProperties = {
   fontSize: "1rem",
   lineHeight: "1.5rem",
-  color: "#b5b5b5",
+  color: "#4a4a4a",
   fontWeight: 400,
   margin: "0 0 16px",
   textWrap: "pretty",
@@ -88,12 +88,12 @@ export default function OverOnsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
-      <main style={{ backgroundColor: "#000000", color: "#f4f4f4" }}>
+      <main style={{ backgroundColor: "#ffffff", color: "#1a1a1b" }}>
         <TrainersSection
           eyebrow="Over ons"
           heading="Aangenaam."
           intro="Jelte, Rik en Wout. Het team achter de trainingen op Sportpark Theo Lommen."
-          background="#000000"
+          background="#ffffff"
           topPadding
           asPageTitle
         />

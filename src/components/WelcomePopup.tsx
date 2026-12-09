@@ -109,8 +109,8 @@ const WelcomePopup = () => {
               href="/trainingen" 
               onClick={handleAction}
               style={{
-                backgroundColor: '#000000',
-                color: '#f4f4f4',
+                backgroundColor: '#ffffff',
+                color: '#1a1a1b',
                 padding: '14px',
                 borderRadius: 'var(--radius)',
                 textAlign: 'center',

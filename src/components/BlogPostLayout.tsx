@@ -42,7 +42,7 @@ export default function BlogPostLayout({ post, children }: BlogPostLayoutProps) 
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <main style={{ backgroundColor: "#000000", color: "#f4f4f4", minHeight: "100vh" }}>
+    <main style={{ backgroundColor: "#ffffff", color: "#1a1a1b", minHeight: "100vh" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,7 +98,7 @@ export default function BlogPostLayout({ post, children }: BlogPostLayoutProps) 
               fontSize: "1.1rem",
               fontWeight: 700,
               margin: "0 0 14px",
-              color: "#f4f4f4",
+              color: "#1a1a1b",
             }}
           >
             Meer artikelen
@@ -129,7 +129,7 @@ export const h2: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: "-0.02em",
   margin: "48px 0 16px",
-  color: "#f4f4f4",
+  color: "#1a1a1b",
 };
 
 export const link: React.CSSProperties = { color: "#d90429", fontWeight: 600 };

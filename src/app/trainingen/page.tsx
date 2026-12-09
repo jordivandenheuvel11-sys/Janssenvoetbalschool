@@ -62,7 +62,7 @@ export default async function TrainingenPage() {
               return (
                 <article key={training._id} className="schedule-row">
                   <div>
-                    <p className="caption-3" style={{ color: "var(--accent-ink)", marginBottom: 8 }}>
+                    <p className="caption-3" style={{ color: "var(--accent)", marginBottom: 8 }}>
                       {date.toLocaleDateString("nl-NL", { weekday: "long" })}
                     </p>
                     <h2 className="heading-4 nums">
@@ -76,12 +76,12 @@ export default async function TrainingenPage() {
                     <div className="schedule-groups body-5">
                       {FIXED_GROUPS.map((group) => (
                         <p key={group.name}>
-                          <span style={{ color: "var(--accent-ink)", fontWeight: 600 }}>{group.name}</span>{" "}
+                          <span style={{ color: "var(--accent)", fontWeight: 600 }}>{group.name}</span>{" "}
                           <span className="nums">{group.time}</span>
                         </p>
                       ))}
                       <p style={{ marginTop: 8 }}>
-                        <span style={{ color: "var(--accent-ink)", fontWeight: 600 }}>Locatie</span>{" "}
+                        <span style={{ color: "var(--accent)", fontWeight: 600 }}>Locatie</span>{" "}
                         {FIXED_LOCATION}
                       </p>
                     </div>

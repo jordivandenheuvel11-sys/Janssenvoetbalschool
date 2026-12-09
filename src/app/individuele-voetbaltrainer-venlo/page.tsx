@@ -115,7 +115,7 @@ const h2: CSSProperties = {
   fontWeight: 700,
   letterSpacing: "0.01em",
   margin: "36px 0 12px",
-  color: "#f4f4f4",
+  color: "#1a1a1b",
 };
 
 const link: CSSProperties = { color: "#D90429", fontWeight: 700 };

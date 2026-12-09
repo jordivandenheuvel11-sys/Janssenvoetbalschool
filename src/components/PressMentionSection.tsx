@@ -14,7 +14,7 @@ export default function PressMentionSection() {
           rel="noopener noreferrer"
         >
           <Image
-            src="/press/omroep-venlo-light.svg"
+            src="/press/omroep-venlo-dark.svg"
             alt="Omroep Venlo"
             width={140}
             height={36}

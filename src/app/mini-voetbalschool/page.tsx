@@ -98,8 +98,8 @@ export default function MiniVoetbalschoolPage() {
       {/* Intro + foto */}
       <section
         style={{
-          backgroundColor: "#000000",
-          color: "#f4f4f4",
+          backgroundColor: "#ffffff",
+          color: "#1a1a1b",
           display: "flex",
           flexWrap: "wrap",
           position: "relative",
@@ -151,7 +151,7 @@ export default function MiniVoetbalschoolPage() {
               style={{
                 fontSize: "18px",
                 lineHeight: 1.75,
-                color: "#b5b5b5",
+                color: "#4a4a4a",
                 fontWeight: 500,
                 margin: 0,
               }}
@@ -176,7 +176,7 @@ export default function MiniVoetbalschoolPage() {
               <article key={item.label} className="faq-row">
                 <h3 className="heading-5">{item.value}</h3>
                 <p className="body-3 muted">
-                  <span className="caption-3" style={{ display: "block", color: "var(--accent-ink)", marginBottom: 8 }}>
+                  <span className="caption-3" style={{ display: "block", color: "var(--accent)", marginBottom: 8 }}>
                     {item.label}
                   </span>
                   {item.detail}
@@ -188,7 +188,7 @@ export default function MiniVoetbalschoolPage() {
       </section>
 
       {/* Gallery */}
-      <section style={{ backgroundColor: "#000000", padding: "100px 24px 80px", position: "relative", zIndex: 20 }}>
+      <section style={{ backgroundColor: "#ffffff", padding: "100px 24px 80px", position: "relative", zIndex: 20 }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "56px" }}>
             <p className="eyebrow">Sfeerimpressie</p>

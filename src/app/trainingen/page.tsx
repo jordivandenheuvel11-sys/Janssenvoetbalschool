@@ -1,28 +1,35 @@
-import { client } from '@/sanity/lib/client';
-import { getTodayInAmsterdam } from '@/sanity/lib/today';
+import { client } from "@/sanity/lib/client";
+import { getTodayInAmsterdam } from "@/sanity/lib/today";
 import type { Metadata } from "next";
+import ContactLink from "@/components/contact/ContactLink";
 
-// Define the Training interface (Simplified)
 interface Training {
   _id: string;
   date: string;
   notes?: string;
 }
 
-export const revalidate = 60; // Revalidate every minute
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Trainingsdagen & planning",
+  title: "Trainingsdagen en planning",
   description:
-    "Bekijk de planning van onze techniektrainingen in Velden inclusief tijden en locatie (Sportpark Theo Lommen).",
+    "Bekijk de planning van de techniektrainingen in Velden, inclusief tijden en locatie op Sportpark Theo Lommen.",
   alternates: { canonical: "/trainingen" },
 };
 
+const FIXED_TITLE = "Techniektraining";
+const FIXED_GROUPS = [
+  { name: "Groep 1", time: "15:30 tot 16:30" },
+  { name: "Groep 2", time: "16:45 tot 17:45" },
+  { name: "Groep 3", time: "18:00 tot 19:00" },
+];
+const FIXED_LOCATION = "Sportpark Theo Lommen, Schandeloseweg 1a, 5941 CP Velden";
+
 export default async function TrainingenPage() {
   let trainingen: Training[] = [];
-  
+
   try {
-    // Try to fetch from Sanity
     trainingen = await client.fetch(
       `*[_type == "training" && date >= $today] | order(date asc) {
         _id,
@@ -32,146 +39,70 @@ export default async function TrainingenPage() {
       { today: getTodayInAmsterdam() },
     );
   } catch (error) {
-    console.error('Failed to fetch trainingen from Sanity:', error);
+    console.error("Failed to fetch trainingen from Sanity:", error);
   }
 
-  // Fixed values as requested
-  const FIXED_TITLE = "Techniektraining";
-  const FIXED_GROUPS = [
-    { name: "Groep 1", time: "15:30 - 16:30" },
-    { name: "Groep 2", time: "16:45 - 17:45" },
-    { name: "Groep 3", time: "18:00 - 19:00" }
-  ];
-  const FIXED_LOCATION = "Sportpark Theo Lommen, Schandeloseweg 1a, 5941 CP Velden";
-
   return (
-    <main style={{ backgroundColor: '#0f0f0f', minHeight: '100vh', color: '#ffffff' }}>
-      
-      <div style={{ padding: '160px 24px 80px', maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '80px', textAlign: 'center' }}>
-          <span style={{
-            fontSize: '14px',
-            fontWeight: '700',
-            color: '#D90429',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            display: 'block',
-            marginBottom: '20px'
-          }}>
-            Planning
-          </span>
-          <h1 style={{ 
-            fontSize: 'clamp(3rem, 6vw, 5rem)',
-            fontWeight: '700', 
-            letterSpacing: '0.02em',
-            lineHeight: '1',
-            margin: '0 auto'
-          }}>
-            Trainingsdagen
-          </h1>
-          <p style={{ marginTop: '24px', fontSize: '20px', color: '#aaaaaa', maxWidth: '600px', margin: '24px auto 0' }}>
-            Bekijk hieronder de geplande data voor onze techniektrainingen.
+    <main>
+      <header className="page-intro">
+        <div className="page-intro-inner">
+          <p className="eyebrow">Planning</p>
+          <h1 className="heading-2 text-fade">Trainingsdagen</h1>
+          <p className="body-2 muted measure">
+            De geplande data voor de techniektrainingen in Velden.
           </p>
         </div>
+      </header>
 
+      <div className="container" style={{ paddingBottom: 96 }}>
         {trainingen.length > 0 ? (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
-            gap: '32px'
-          }}>
-            {trainingen.map((training) => (
-              <div 
-                key={training._id}
-                style={{
-                  backgroundColor: '#1a1a1a',
-                  borderRadius: 'var(--radius)',
-                  padding: '40px',
-                  border: '1px solid rgba(255,255,255,0.05)',
-                  transition: 'transform 0.3s ease, border-color 0.3s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
-              >
-                {/* Decorative Accent */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '4px',
-                  height: '100%',
-                  backgroundColor: '#D90429'
-                }} />
-
-                <div style={{ 
-                  color: '#D90429', 
-                  fontSize: '13px',
-                  fontWeight: '700',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  marginBottom: '16px'
-                }}>
-                  {new Date(training.date).toLocaleDateString('nl-NL', { weekday: 'long' })}
-                </div>
-                
-                <h3 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px', letterSpacing: '0.01em' }}>
-                  {new Date(training.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })}
-                </h3>
-                
-                <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#ffffff', marginBottom: '24px', opacity: 0.8 }}>
-                  {FIXED_TITLE}
-                </h4>
-                
-                <div style={{ 
-                  marginTop: 'auto',
-                  paddingTop: '24px',
-                  borderTop: '1px solid rgba(255,255,255,0.05)',
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  gap: '8px', 
-                  fontSize: '15px' 
-                }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    {FIXED_GROUPS.map((group, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ color: '#D90429', fontWeight: '700' }}>{group.name}:</span> 
-                        <span style={{ color: '#ffffff', opacity: 0.9 }}>{group.time}</span>
-                      </div>
-                    ))}
+          <div className="schedule-list">
+            {trainingen.map((training) => {
+              const date = new Date(training.date);
+              return (
+                <article key={training._id} className="schedule-row">
+                  <div>
+                    <p className="caption-3" style={{ color: "var(--accent)", marginBottom: 8 }}>
+                      {date.toLocaleDateString("nl-NL", { weekday: "long" })}
+                    </p>
+                    <h2 className="heading-4 nums">
+                      {date.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })}
+                    </h2>
+                    <p className="body-5 muted" style={{ marginTop: 8 }}>
+                      {FIXED_TITLE}
+                    </p>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
-                    <span style={{ color: '#D90429', fontWeight: '700' }}>Locatie:</span> {FIXED_LOCATION}
-                  </div>
-                  
-                  {/* Optional Notes */}
-                  {training.notes && (
-                    <div style={{ 
-                      marginTop: '20px', 
-                      padding: '16px', 
-                      backgroundColor: 'rgba(217, 4, 41, 0.1)', 
-                      borderRadius: 'var(--radius)',
-                      border: '1px solid rgba(217, 4, 41, 0.2)',
-                      fontSize: '14px',
-                      lineHeight: '1.5',
-                      color: '#ffffff'
-                    }}>
-                      <strong style={{ color: '#D90429', display: 'block', marginBottom: '4px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                        Opmerking:
-                      </strong>
-                      {training.notes}
+                  <div>
+                    <div className="schedule-groups body-5">
+                      {FIXED_GROUPS.map((group) => (
+                        <p key={group.name}>
+                          <span style={{ color: "var(--accent)", fontWeight: 600 }}>{group.name}</span>{" "}
+                          <span className="nums">{group.time}</span>
+                        </p>
+                      ))}
+                      <p style={{ marginTop: 8 }}>
+                        <span style={{ color: "var(--accent)", fontWeight: 600 }}>Locatie</span>{" "}
+                        {FIXED_LOCATION}
+                      </p>
                     </div>
-                  )}
-                </div>
-              </div>
-            ))}
+                    {training.notes ? (
+                      <p className="schedule-note body-5">{training.notes}</p>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         ) : (
-          <div style={{ textAlign: 'center', padding: '80px 0' }}>
-            <p style={{ fontSize: '18px', color: '#595959' }}>
-              Er zijn momenteel geen trainingen gepland. Kom binnenkort terug!
+          <div className="empty-state">
+            <h2 className="heading-5">Geen trainingen op de planning</h2>
+            <p className="body-2 muted">
+              Er staan nu geen data in de agenda. Vraag een proefles aan, dan plant
+              Jelte een moment met je.
             </p>
+            <ContactLink href="/proefles-aanvragen" type="proefles" className="btn btn-primary">
+              Proefles aanvragen
+            </ContactLink>
           </div>
         )}
       </div>

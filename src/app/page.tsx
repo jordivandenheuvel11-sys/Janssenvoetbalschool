@@ -10,6 +10,7 @@ import { getSiteUrl } from "@/lib/site";
 const PressMentionSection = dynamic(
   () => import("@/components/PressMentionSection"),
 );
+const TaglineReveal = dynamic(() => import("@/components/TaglineReveal"));
 const AboutUsSection = dynamic(() => import("@/components/AboutUsSection"));
 const TrainersSection = dynamic(() => import("@/components/TrainersSection"));
 const FaqSection = dynamic(() => import("@/components/FaqSection"));
@@ -150,12 +151,13 @@ export default function Home() {
         <Hero />
         <PressMentionSection />
         <HomeOfferSection />
+        <TaglineReveal />
         <AboutUsSection />
         <StickyFeatures />
         <TrainersSection />
         <FaqSection limit={5} />
         <FirstTrainingCta
-          description="Vraag een proefles aan — ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
+          description="Vraag een proefles aan. Ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
         />

@@ -1,144 +1,49 @@
-'use client';
+"use client";
 
-import React from 'react';
-import ContactLink from '@/components/contact/ContactLink';
+import ContactLink from "@/components/contact/ContactLink";
 
-/**
- * Studio hero still — speler rechts, bal links, rode glow.
- * Mobiel: object-position houdt de jongen rechts in beeld; tekst onderin.
- */
-const Hero = () => {
-  const [isMobile, setIsMobile] = React.useState(false);
+const PRESS_URL =
+  "https://omroepvenlo.nl/nieuws/artikel/jelte-janssen-19-heeft-zijn-eigen-voetbalschool";
 
-  React.useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)');
-    const sync = () => setIsMobile(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-
+export default function Hero() {
   return (
-    <section
-      className="hero"
-      style={{
-        height: isMobile ? '100dvh' : '100vh',
-        minHeight: isMobile ? '100dvh' : '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: isMobile ? 'flex-end' : 'center',
-        position: 'relative',
-        margin: '0',
-        paddingTop: isMobile ? '88px' : '120px',
-        paddingBottom: isMobile ? '48px' : '0',
-        overflow: 'hidden',
-        backgroundColor: '#0a0a0a',
-      }}
-    >
-      <picture>
-        <source
-          type="image/webp"
-          srcSet="/hero-studio-glow.webp 1376w, /hero-studio-glow-1920.webp 1920w"
-          sizes="100vw"
-        />
-        <img
-          src="/hero-studio-glow.jpg"
-          alt=""
-          width={1920}
-          height={1072}
-          fetchPriority="high"
-          decoding="async"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            /* Desktop: jongen rechts; mobiel: jongen blijft in beeld */
-            objectPosition: isMobile ? '92% 28%' : '78% center',
-            zIndex: 0,
-          }}
-        />
-      </picture>
-
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundImage: isMobile
-            ? 'linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.25) 62%, rgba(0,0,0,0.35) 100%)'
-            : 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.12) 68%, rgba(0,0,0,0.05) 100%)',
-          zIndex: 1,
-        }}
-      />
-
-      <div
-        className="container"
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: isMobile ? 'center' : 'flex-start',
-          textAlign: isMobile ? 'center' : 'left',
-        }}
-      >
-        <h1
-          style={{
-            maxWidth: '18ch',
-            lineHeight: '1.08',
-            fontSize: 'clamp(2.1rem, 5.5vw, 3.8rem)',
-            color: '#ffffff',
-            margin: '0 0 24px',
-            letterSpacing: '0.02em',
-            fontWeight: 700,
-          }}
-        >
-          Individuele voetbaltraining in Velden
+    <section className="hero-split">
+      <div className="hero-copy">
+        <p className="eyebrow">Sportpark Theo Lommen, Velden</p>
+        <h1 className="heading-1 text-fade">
+          Individuele
+          <br />
+          voetbaltraining
+          <br />
+          in Velden
         </h1>
-
-        <p
-          style={{
-            margin: '0 0 32px',
-            maxWidth: '34rem',
-            fontSize: 'clamp(1rem, 2.5vw, 1.15rem)',
-            lineHeight: 1.65,
-            color: 'rgba(255, 255, 255, 0.92)',
-            fontWeight: 500,
-          }}
-        >
-          Extra training naast je club, in kleine groepjes — voor jeugd uit{' '}
-          <strong>Limburg</strong> (locatie Velden, gemeente Venlo).
+        <p className="body-2">
+          Extra training naast je club, in kleine groepjes. Voor jeugd uit
+          Limburg, bij Jelte Janssen.
         </p>
-
-        <div className="hero-buttons" style={{ justifyContent: isMobile ? 'center' : 'flex-start' }}>
-          <ContactLink
-            href="/proefles-aanvragen"
-            type="proefles"
-            className="btn btn-secondary"
-            style={{
-              padding: '12px 32px',
-              fontSize: '15px',
-              borderRadius: 'var(--radius)',
-              backgroundColor: '#ffffff',
-              color: '#1a1a1b',
-              fontWeight: 700,
-              border: 'none',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)',
-              textDecoration: 'none',
-            }}
-          >
+        <div className="hero-actions">
+          <ContactLink href="/proefles-aanvragen" type="proefles" className="btn btn-primary">
             Proefles aanvragen
           </ContactLink>
         </div>
+        <p className="caption-2 hero-proof">
+          De proefles is gratis.{" "}
+          <a className="text-link" href={PRESS_URL} target="_blank" rel="noopener noreferrer">
+            Gezien bij Omroep Venlo
+          </a>
+          .
+        </p>
       </div>
+      <figure className="hero-figure">
+        <img
+          src="/gallery/g1.jpg"
+          alt="Jeugdspelers in een kring met hun trainer op het veld in Velden"
+          width={1600}
+          height={1067}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </figure>
     </section>
   );
-};
-
-export default Hero;
+}

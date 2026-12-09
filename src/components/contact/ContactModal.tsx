@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useState } from "react";
 import type { ContactAanvraagType } from "./ContactModalContext";
+import { isValidEmail } from "@/lib/email";
 
 export type ContactModalProps = {
   open: boolean;
@@ -113,10 +114,8 @@ export default function ContactModal({
     }));
   };
 
-  const canContinueStep2 =
-    formData.name.trim().length > 1 &&
-    formData.email.includes("@") &&
-    formData.email.includes(".");
+  const emailInvalid = formData.email.trim().length > 0 && !isValidEmail(formData.email);
+  const canContinueStep2 = formData.name.trim().length > 1 && isValidEmail(formData.email);
 
   const canSubmit =
     formData.message.trim().length > 2 &&
@@ -146,11 +145,12 @@ export default function ContactModal({
   };
 
   const inputStyle: React.CSSProperties = {
-    padding: "14px 16px",
-    borderRadius: 'var(--radius)',
-    border: "1px solid #333333",
+    padding: "12px 16px",
+    borderRadius: "var(--radius)",
+    border: "1px solid #313131",
     fontSize: "16px",
-    backgroundColor: "#1a1a1a",
+    lineHeight: "24px",
+    backgroundColor: "#1f1f1f",
     color: "#ffffff",
     width: "100%",
     boxSizing: "border-box",
@@ -158,34 +158,34 @@ export default function ContactModal({
 
   const labelStyle: React.CSSProperties = {
     fontSize: "12px",
-    fontWeight: 800,
-    color: "#595959",
-    textTransform: "uppercase",
-    letterSpacing: "0.08em",
+    lineHeight: "16px",
+    fontWeight: 600,
+    color: "#ffffff",
     marginBottom: "8px",
     display: "block",
   };
 
   const primaryBtn: React.CSSProperties = {
-    padding: "14px 22px",
-    borderRadius: 'var(--radius)',
-    backgroundColor: "#ffffff",
-    color: "#0a0a0a",
-    fontSize: "15px",
-    fontWeight: 800,
+    padding: "8px 12px",
+    borderRadius: "var(--radius)",
+    backgroundColor: "#d90429",
+    color: "#ffffff",
+    fontSize: "16px",
+    lineHeight: "24px",
+    fontWeight: 600,
     border: "none",
     cursor: "pointer",
-    letterSpacing: "0.04em",
   };
 
   const ghostBtn: React.CSSProperties = {
-    padding: "14px 18px",
-    borderRadius: 'var(--radius)',
+    padding: "8px 12px",
+    borderRadius: "var(--radius)",
     backgroundColor: "transparent",
-    color: "rgba(255,255,255,0.7)",
+    color: "rgba(255,255,255,0.72)",
     fontSize: "14px",
-    fontWeight: 700,
-    border: "1px solid rgba(255,255,255,0.18)",
+    lineHeight: "20px",
+    fontWeight: 600,
+    border: "1px solid #313131",
     cursor: "pointer",
   };
 
@@ -196,7 +196,7 @@ export default function ContactModal({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 100000,
+        zIndex: 80,
         backgroundColor: "rgba(0,0,0,0.72)",
         display: "flex",
         alignItems: "center",
@@ -214,7 +214,7 @@ export default function ContactModal({
           maxWidth: "520px",
           maxHeight: "min(90vh, 720px)",
           overflowY: "auto",
-          backgroundColor: "#111111",
+          backgroundColor: "#181818",
           color: "#ffffff",
           borderRadius: 'var(--radius)',
           border: "1px solid rgba(255,255,255,0.1)",
@@ -247,17 +247,9 @@ export default function ContactModal({
 
         {status !== "success" && (
           <div style={{ marginBottom: "24px", paddingRight: "36px" }}>
-            <span
-              style={{
-                fontSize: "12px",
-                fontWeight: 700,
-                color: "#D90429",
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-              }}
-            >
+            <p className="caption-3" style={{ color: "var(--accent)" }}>
               Stap {Math.min(step, TOTAL_STEPS)} van {TOTAL_STEPS}
-            </span>
+            </p>
             <div
               style={{
                 display: "flex",
@@ -422,6 +414,11 @@ export default function ContactModal({
                   onChange={handleChange}
                   style={inputStyle}
                 />
+                {emailInvalid ? (
+                  <p className="field-error" style={{ marginTop: 8 }}>
+                    Dit e-mailadres klopt niet. Gebruik een adres zoals naam@voorbeeld.nl.
+                  </p>
+                ) : null}
               </div>
               <div>
                 <label htmlFor="contact-phone" style={labelStyle}>
@@ -528,7 +525,7 @@ export default function ContactModal({
                   fontSize: "14px",
                 }}
               >
-                Versturen ging mis. Probeer het opnieuw.
+                Versturen mislukte. Controleer je verbinding en probeer het opnieuw.
               </p>
             )}
             <div
@@ -555,7 +552,7 @@ export default function ContactModal({
                       : "not-allowed",
                 }}
               >
-                {status === "submitting" ? "Versturen…" : "Verstuur"}
+                {status === "submitting" ? "Versturen" : "Verstuur bericht"}
               </button>
             </div>
           </>
@@ -572,7 +569,7 @@ export default function ContactModal({
                 letterSpacing: "0.015em",
               }}
             >
-              Bedankt — ik heb je bericht
+              Ik heb je bericht.
             </h2>
             <p
               style={{

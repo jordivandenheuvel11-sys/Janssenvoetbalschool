@@ -88,8 +88,8 @@ const WhatsAppButton = () => {
       style={{
         position: 'fixed',
         bottom: inset,
-        left: inset,
-        zIndex: 9999,
+        right: inset,
+        zIndex: 30,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -188,18 +188,18 @@ const WhatsAppButton = () => {
           <div
             style={{
               padding: '16px 14px',
-              background: 'linear-gradient(180deg, #e5ddd5 0%, #d7cfc6 100%)',
+              background: '#ffffff',
               minHeight: 120,
             }}
           >
             <div
               style={{
                 maxWidth: '92%',
-                backgroundColor: '#fff',
-                color: '#111',
+                backgroundColor: '#181818',
+                color: '#ffffff',
                 padding: '10px 12px 8px',
                 borderRadius: RADIUS_CSS,
-                fontSize: 13.5,
+                fontSize: 14,
                 fontWeight: 500,
                 boxShadow: '0 1px 2px rgba(0,0,0,0.08)',
                 lineHeight: 1.45,
@@ -233,12 +233,11 @@ const WhatsAppButton = () => {
               gap: 10,
               backgroundColor: '#25D366',
               color: '#fff',
-              padding: '14px 16px',
+              padding: '8px 12px',
               textDecoration: 'none',
-              fontWeight: 700,
-              fontSize: 13,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              fontSize: 16,
+              lineHeight: '24px',
             }}
           >
             <WhatsAppIcon size={20} />

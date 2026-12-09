@@ -1,271 +1,112 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import ContactLink from '@/components/contact/ContactLink';
-import { BUSINESS, getFullAddressLine, getMapsUrl } from '@/lib/business';
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import ContactLink from "@/components/contact/ContactLink";
+import { BUSINESS, getFullAddressLine, getMapsUrl } from "@/lib/business";
 
-const Footer = () => {
+const TRAINING_LINKS = [
+  { name: "Wanneer trainen", href: "/trainingen" },
+  { name: "Mini Voetbalschool", href: "/mini-voetbalschool" },
+  { name: "Pakketten", href: "/pakketten" },
+  { name: "Training in Limburg", href: "/voetbaltraining-limburg" },
+  { name: "Training in Velden", href: "/voetbaltraining-velden" },
+  { name: "Training in Venlo", href: "/voetbaltraining-venlo" },
+  { name: "Over ons", href: "/over-ons" },
+  { name: "Veelgestelde vragen", href: "/faq" },
+  { name: "Blog", href: "/blog" },
+];
+
+export default function Footer() {
   const pathname = usePathname();
-  
-  if (pathname?.startsWith('/studio')) return null;
-  
-  const handleHomeClick = (e: React.MouseEvent) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  if (pathname?.startsWith("/studio")) return null;
 
   return (
-    <footer style={{
-      backgroundColor: '#0a0a0a',
-      color: '#ffffff',
-      padding: '80px 24px 40px',
-      borderTop: '1px solid #1f1f1f',
-      fontFamily: 'var(--font-sans)'
-    }}>
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '60px',
-        marginBottom: '60px'
-      }}>
-        {/* Brand Column */}
+    <footer className="site-footer">
+      <div className="footer-grid">
         <div>
-          <Link href="/" onClick={handleHomeClick} style={{ display: 'block', width: 'fit-content' }}>
+          <Link href="/" aria-label="Janssen Voetbalschool, naar home">
             <Image
               src="/logo.webp"
-              alt="Logo Janssen Voetbalschool"
-              width={200}
-              height={80}
-              sizes="200px"
-              quality={95}
-              loading="lazy"
-              style={{
-                height: '80px',
-                width: 'auto',
-                marginBottom: '24px',
-                display: 'block',
-              }}
+              alt=""
+              width={160}
+              height={56}
+              sizes="120px"
+              quality={75}
+              style={{ height: 56, width: "auto", marginBottom: 24 }}
             />
           </Link>
-          <h3 style={{
-            fontSize: '24px',
-            fontWeight: '700',
-            letterSpacing: '0.015em',
-            margin: '0 0 20px 0',
-            textTransform: 'uppercase'
-          }}>
+          <p className="heading-6" style={{ color: "#ffffff", marginBottom: 16 }}>
             {BUSINESS.name}
-          </h3>
-          <p style={{
-            fontSize: '15px',
-            color: '#a0a0a0',
-            lineHeight: '1.6',
-            maxWidth: '300px'
-          }}>
-            Professionele voetbaltraining gericht op individuele aandacht, resultaat en het plezier in het spel. Master the game.
+          </p>
+          <p className="body-5 footer-muted" style={{ maxWidth: "36ch" }}>
+            Extra training naast de club, in kleine groepjes op Sportpark Theo
+            Lommen in Velden. Jelte traint jeugd uit Limburg.
           </p>
         </div>
 
-        {/* Links Column */}
         <div>
-          <h4 style={{
-            fontSize: '14px',
-            fontWeight: '700',
-            color: '#ffffff',
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            margin: '0 0 20px 0'
-          }}>
-            Navigatie
-          </h4>
-          <ul style={{
-            listStyle: 'none',
-            padding: 0,
-            margin: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px'
-          }}>
-            {[
-              { name: 'Home', href: '/' },
-              { name: 'Wanneer trainen', href: '/trainingen' },
-              { name: 'Mini Voetbalschool', href: '/mini-voetbalschool' },
-              { name: 'Pakketten', href: '/pakketten' },
-              { name: 'Training Limburg', href: '/voetbaltraining-limburg' },
-              { name: 'Training Velden', href: '/voetbaltraining-velden' },
-              { name: 'Training Venlo', href: '/voetbaltraining-venlo' },
-              { name: 'Kleine groepjes', href: '/prive-voetbaltraining' },
-              { name: 'Trainer Venlo', href: '/individuele-voetbaltrainer-venlo' },
-              { name: 'Locatie', href: '/locatie-sportpark-theo-lommen' },
-              { name: 'Over ons', href: '/over-ons' },
-              { name: 'FAQ', href: '/faq' },
-              { name: 'Blog', href: '/blog' },
-              { name: 'Contact', href: '/contact', contact: true as const }
-            ].map((item) => (
-              <li key={item.name}>
-                {'contact' in item && item.contact ? (
-                  <ContactLink
-                    href="/contact"
-                    type="contact"
-                    style={{
-                      color: '#a0a0a0',
-                      textDecoration: 'none',
-                      fontSize: '15px',
-                      transition: 'color 0.2s ease',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {item.name}
-                  </ContactLink>
-                ) : (
-                  <Link 
-                    href={item.href} 
-                    onClick={item.name === 'Home' ? handleHomeClick : undefined}
-                    style={{
-                    color: '#a0a0a0',
-                    textDecoration: 'none',
-                    fontSize: '15px',
-                    transition: 'color 0.2s ease',
-                    cursor: 'pointer'
-                  }}>
-                    {item.name}
-                  </Link>
-                )}
+          <p className="caption-3" style={{ marginBottom: 16 }}>
+            Training
+          </p>
+          <ul className="footer-list">
+            {TRAINING_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="body-5 footer-muted">
+                  {item.name}
+                </Link>
               </li>
             ))}
+            <li>
+              <ContactLink href="/contact" type="contact" className="body-5 footer-muted">
+                Contact
+              </ContactLink>
+            </li>
           </ul>
         </div>
 
-        {/* Contact Column — full NAP for local SEO */}
         <div>
-          <h4 style={{
-            fontSize: '14px',
-            fontWeight: '700',
-            color: '#ffffff',
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            margin: '0 0 20px 0'
-          }}>
+          <p className="caption-3" style={{ marginBottom: 16 }}>
             Contact
-          </h4>
-          <ul style={{
-            listStyle: 'none',
-            padding: 0,
-            margin: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            color: '#a0a0a0',
-            fontSize: '15px'
-          }}>
-            <li><strong style={{ color: '#fff' }}>Email:</strong> <a href={`mailto:${BUSINESS.email}`} style={{ color: 'inherit', textDecoration: 'none' }}>{BUSINESS.email}</a></li>
-            <li><strong style={{ color: '#fff' }}>Telefoon:</strong> <a href={`tel:${BUSINESS.telephone}`} style={{ color: 'inherit', textDecoration: 'none' }}>{BUSINESS.telephoneDisplay}</a></li>
+          </p>
+          <ul className="footer-list body-5 footer-muted">
             <li>
-              <strong style={{ color: '#fff' }}>Adres:</strong>{' '}
-              <a
-                href={getMapsUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'inherit', textDecoration: 'none' }}
-              >
+              <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+            </li>
+            <li>
+              <a href={`tel:${BUSINESS.telephone}`}>{BUSINESS.telephoneDisplay}</a>
+            </li>
+            <li>
+              <a href={getMapsUrl()} target="_blank" rel="noopener noreferrer">
                 {getFullAddressLine()}
               </a>
             </li>
-            <li><strong style={{ color: '#fff' }}>KvK:</strong> {BUSINESS.kvk}</li>
+            <li>KvK {BUSINESS.kvk}</li>
           </ul>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        paddingTop: '30px',
-        borderTop: '1px solid #1f1f1f',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '20px'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <p style={{
-            fontSize: '14px',
-            color: '#b8b8b8',
-            margin: 0
-          }}>
-            &copy; {new Date().getFullYear()} Janssen Voetbalschool. Alle rechten voorbehouden.
+      <div className="footer-bottom caption-4 footer-muted">
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <p>© {new Date().getFullYear()} Janssen Voetbalschool</p>
+          <p style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/voorwaarden">Voorwaarden</Link>
+            <a href="https://www.instagram.com/jordivdhvl" target="_blank" rel="noopener noreferrer">
+              Website door Jordi van den Heuvel
+            </a>
           </p>
-          <p style={{
-            fontSize: '13px',
-            color: '#b8b8b8',
-            margin: 0
-          }}>
-            KvK {BUSINESS.kvk}
-          </p>
-          <a 
-            href="https://www.instagram.com/jordivdhvl" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            style={{ 
-              fontSize: '12px', 
-              color: '#b8b8b8', 
-              textDecoration: 'none',
-              transition: 'color 0.2s ease' 
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.color = '#D90429'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#b8b8b8'}
-          >
-            Website door Jordi van den Heuvel
-          </a>
         </div>
-        
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-          <a
-            href="https://www.instagram.com/janssenvoetbal/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontSize: '12px',
-              fontWeight: '700',
-              color: '#a0a0a0',
-              textDecoration: 'none',
-              letterSpacing: '0.05em',
-              transition: 'color 0.2s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#D90429')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#a0a0a0')}
-          >
-            INSTAGRAM
+        <p style={{ display: "flex", gap: 16 }}>
+          <a href="https://www.instagram.com/janssenvoetbal/" target="_blank" rel="noopener noreferrer">
+            Instagram
           </a>
-          <a
-            href="https://www.tiktok.com/@janssenvoetbalsch"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontSize: '12px',
-              fontWeight: '700',
-              color: '#a0a0a0',
-              textDecoration: 'none',
-              letterSpacing: '0.05em',
-              transition: 'color 0.2s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#D90429')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#a0a0a0')}
-          >
-            TIKTOK
+          <a href="https://www.tiktok.com/@janssenvoetbalsch" target="_blank" rel="noopener noreferrer">
+            TikTok
           </a>
-        </div>
+        </p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

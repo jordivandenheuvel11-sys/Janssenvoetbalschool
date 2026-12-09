@@ -62,23 +62,24 @@ const orgJsonLd = {
 };
 
 const h2: CSSProperties = {
-  fontSize: "clamp(1.6rem, 3vw, 2.1rem)",
-  fontWeight: 700,
-  letterSpacing: "0.015em",
-  lineHeight: 1.15,
+  fontSize: "1.875rem",
+  fontWeight: 600,
+  letterSpacing: "-0.02em",
+  lineHeight: "2.25rem",
   margin: "0 0 16px",
-  color: "#0f0f0f",
+  color: "#1a1a1b",
 };
 
 const p: CSSProperties = {
-  fontSize: "17px",
-  lineHeight: 1.75,
-  color: "#3a3a3a",
-  fontWeight: 500,
+  fontSize: "1rem",
+  lineHeight: "1.5rem",
+  color: "#4a4a4a",
+  fontWeight: 400,
   margin: "0 0 16px",
+  textWrap: "pretty",
 };
 
-const link: CSSProperties = { color: "#D90429", fontWeight: 700 };
+const link: CSSProperties = { color: "#d90429", fontWeight: 600 };
 
 export default function OverOnsPage() {
   return (
@@ -91,20 +92,20 @@ export default function OverOnsPage() {
         <TrainersSection
           eyebrow="Over ons"
           heading="Aangenaam."
-          intro="Jelte, Rik en Wout — het team achter de trainingen op Sportpark Theo Lommen."
+          intro="Jelte, Rik en Wout. Het team achter de trainingen op Sportpark Theo Lommen."
           background="#ffffff"
           topPadding
           asPageTitle
         />
 
-        <section style={{ backgroundColor: "#f7f7f7", padding: "72px 24px" }}>
+        <section className="section-block">
           <div style={{ maxWidth: "720px", margin: "0 auto" }}>
             <h2 style={h2}>Hoe het begon</h2>
             <p style={p}>
               Ik ben Jelte Janssen. Na jaren jeugdtraining bij IVO Velden wilde
               ik iets wat in de grote clubgroep vaak mist: échte aandacht per
               speler. Extra training naast de club, in kleine groepjes, waarin
-              je merkt dat je vooruitgaat — techniek, keuzes onder druk,
+              je merkt dat je vooruitgaat: techniek, keuzes onder druk,
               zelfvertrouwen. Daarom startte ik Janssen Voetbalschool (KvK{" "}
               {BUSINESS.kvk}) op{" "}
               <a
@@ -127,12 +128,12 @@ export default function OverOnsPage() {
               schreef daar al vroeg over.
             </p>
             <p style={p}>
-              Wat klein begon, groeide mee. Meer ouders en spelers wilden mee —
+              Wat klein begon, groeide mee. Meer ouders en spelers wilden mee,
               en ik wilde de kwaliteit hoog houden. Daarom trainen Rik en Wout
               nu mee. Samen geven we sessies van 60 minuten, gericht op jouw
-              doelen: sneller handelen, sterker in 1-tegen-1, of meer zekerheid
+              doelen: sneller handelen, sterker in één tegen één, of meer zekerheid
               in de wedstrijd. Naast de school werk ik zelf als hoofdtrainer van
-              FCV JO15-1 en assistent bij VVV-Venlo jeugd — die ervaring nemen
+              FCV JO15-1 en assistent bij VVV-Venlo jeugd. Die ervaring nemen
               we mee naar elke training.
             </p>
             <p style={{ ...p, marginBottom: 0 }}>
@@ -162,7 +163,7 @@ export default function OverOnsPage() {
         </section>
 
         <FirstTrainingCta
-          description="Vraag een proefles aan — we plannen samen een moment op Sportpark Theo Lommen in Velden."
+          description="Vraag een proefles aan. We plannen samen een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
         />

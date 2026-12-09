@@ -1,6 +1,27 @@
 {
   "version": 1,
   "skills": {
+    "figma-designer": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "7dd0425720ec529650af8fc6840eb7c02ae1721dd895dcfbc68b4c741658f607",
+      "skillPath": "skills/figma-designer/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "landing-page-design": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "98fa8463d5fc56f969d52f24512366d66655271080cb67b43ca0790d8e951bc6",
+      "skillPath": "skills/landing-page-design/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "redesign-existing-projects": {
+      "commit": "7df13f6a289f4a7f91c5fe3efd70f51fd584ec28",
+      "computedHash": "e12c02d9d956bca6bd26762aea2c01e16004dc37c00edb81b97bea6ed3617287",
+      "skillPath": "skills/redesign-existing-projects/SKILL.md",
+      "source": "elayadesign/redesign-skill",
+      "sourceType": "github"
+    },
     "seo": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",

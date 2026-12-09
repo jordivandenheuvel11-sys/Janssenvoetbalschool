@@ -26,3 +26,11 @@ If doctor reports setup is needed:
 
 Do not call bundled SEO scripts with a bare `python` interpreter.
 <!-- END:claude-seo -->
+
+<!-- BEGIN:ai-design-skills -->
+# Design skills
+
+This repo includes [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (`landing-page-design`, `figma-designer`) and the companion [redesign-existing-projects](https://github.com/elayadesign/redesign-skill) skill, installed under `.agents/skills/`.
+
+When the user asks to design, restyle, or redesign a page, read `landing-page-design` for concrete values and `redesign-existing-projects` when the work changes an existing screen. Do not invent fonts, spacing, radii, or easing outside those skills.
+<!-- END:ai-design-skills -->

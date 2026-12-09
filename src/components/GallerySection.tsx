@@ -58,7 +58,7 @@ const GallerySection = () => {
           fontWeight: '700',
           letterSpacing: '0.02em',
           lineHeight: '1.1',
-          color: '#0f0f0f'
+          color: '#1a1a1b'
         }}>
           In actie op het veld.
         </h2>

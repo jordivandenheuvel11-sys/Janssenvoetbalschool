@@ -99,7 +99,7 @@ export default function MiniVoetbalschoolPage() {
       <section
         style={{
           backgroundColor: "#ffffff",
-          color: "#0f0f0f",
+          color: "#1a1a1b",
           display: "flex",
           flexWrap: "wrap",
           position: "relative",
@@ -195,16 +195,8 @@ export default function MiniVoetbalschoolPage() {
             <h2 className="heading-3" style={{ marginBottom: 16 }}>
               Training bij Janssen
             </h2>
-            <p
-              style={{
-                margin: "0 auto",
-                maxWidth: "520px",
-                fontSize: "17px",
-                color: "#5b5c5e",
-                lineHeight: 1.65,
-              }}
-            >
-              Een kijkje bij onze trainingen: aandacht, energie en het plezier van het spel.
+            <p className="body-2 muted" style={{ margin: "0 auto", maxWidth: "520px" }}>
+              Een kijkje bij de trainingen: aandacht, energie en het plezier van het spel.
             </p>
           </div>
 

@@ -1,19 +1,15 @@
 import React from "react";
 import dynamic from "next/dynamic";
-import Hero from "@/components/Hero";
-import HomeOfferSection from "@/components/HomeOfferSection";
-import StickyFeatures from "@/components/StickyFeatures";
+import HomeCover from "@/components/HomeCover";
+import PressMentionSection from "@/components/PressMentionSection";
+import HomeBenefits from "@/components/HomeBenefits";
+import SessionSteps from "@/components/SessionSteps";
 import { BUSINESS, getMapsUrl } from "@/lib/business";
 import { getSiteUrl } from "@/lib/site";
 
-/** Below-fold sections: split JS so hero LCP stays light */
-const PressMentionSection = dynamic(
-  () => import("@/components/PressMentionSection"),
-);
 const TaglineReveal = dynamic(() => import("@/components/TaglineReveal"));
-const AboutUsSection = dynamic(() => import("@/components/AboutUsSection"));
 const TrainersSection = dynamic(() => import("@/components/TrainersSection"));
-const PhotosSection = dynamic(() => import("@/components/PhotosSection"));
+const PackagesSection = dynamic(() => import("@/components/PackagesSection"));
 const FaqSection = dynamic(() => import("@/components/FaqSection"));
 const FirstTrainingCta = dynamic(() => import("@/components/FirstTrainingCta"));
 
@@ -149,19 +145,19 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <main>
-        <Hero />
+        <HomeCover />
         <PressMentionSection />
-        <HomeOfferSection />
+        <HomeBenefits />
         <TaglineReveal />
-        <AboutUsSection />
-        <StickyFeatures />
+        <SessionSteps />
         <TrainersSection />
-        <PhotosSection />
-        <FaqSection limit={5} />
+        <PackagesSection />
+        <FaqSection limit={6} />
         <FirstTrainingCta
           description="Vraag een proefles aan. Ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
+          imageSrc="/pitch/bal.jpg"
         />
       </main>
     </>

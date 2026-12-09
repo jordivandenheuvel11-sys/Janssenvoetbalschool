@@ -82,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   // Discover sharp LCP hero poster in the initial document (no JS delay)
-  preload("/gallery/g1.jpg", { as: "image", fetchPriority: "high" });
+  preload("/pitch/cover.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <html lang="nl">

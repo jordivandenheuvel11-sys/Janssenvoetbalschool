@@ -38,7 +38,7 @@ export default function Footer() {
               style={{ height: 56, width: "auto", marginBottom: 24 }}
             />
           </Link>
-          <p className="heading-6" style={{ color: "#ffffff", marginBottom: 16 }}>
+          <p className="heading-6" style={{ marginBottom: 16 }}>
             {BUSINESS.name}
           </p>
           <p className="body-5 footer-muted" style={{ maxWidth: "36ch" }}>

@@ -88,7 +88,7 @@ export default function OverOnsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
-      <main style={{ backgroundColor: "#ffffff", color: "#0f0f0f" }}>
+      <main style={{ backgroundColor: "#ffffff", color: "#1a1a1b" }}>
         <TrainersSection
           eyebrow="Over ons"
           heading="Aangenaam."

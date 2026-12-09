@@ -48,7 +48,7 @@ export default async function TrainingenPage() {
     <main style={{ backgroundColor: '#0f0f0f', minHeight: '100vh', color: '#ffffff' }}>
       
       <div style={{ padding: '160px 24px 80px', maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '40px', textAlign: 'center' }}>
+        <div style={{ marginBottom: '80px', textAlign: 'center' }}>
           <span style={{
             fontSize: '14px',
             fontWeight: '700',
@@ -70,39 +70,8 @@ export default async function TrainingenPage() {
             Trainingsdagen
           </h1>
           <p style={{ marginTop: '24px', fontSize: '20px', color: '#aaaaaa', maxWidth: '600px', margin: '24px auto 0' }}>
-            Op elke trainingsdag gelden deze tijden. Daaronder staan de geplande data.
+            Bekijk hieronder de geplande data voor onze techniektrainingen.
           </p>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '16px',
-          marginBottom: '64px',
-        }}>
-          {FIXED_SLOTS.map((slot) => (
-            <div
-              key={slot.time}
-              style={{
-                backgroundColor: '#1a1a1a',
-                borderRadius: 'var(--radius)',
-                padding: '28px 32px',
-                border: '1px solid rgba(255,255,255,0.05)',
-              }}
-            >
-              <div style={{
-                color: '#D90429',
-                fontSize: '14px',
-                fontWeight: '700',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                marginBottom: '8px',
-              }}>
-                {slot.time}
-              </div>
-              <div style={{ fontSize: '24px', fontWeight: '700' }}>{slot.label}</div>
-            </div>
-          ))}
         </div>
 
         {trainingen.length > 0 ? (

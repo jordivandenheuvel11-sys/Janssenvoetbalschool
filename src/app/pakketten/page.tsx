@@ -5,7 +5,7 @@ import PackagesSection from "@/components/PackagesSection";
 export const metadata: Metadata = {
   title: "Pakketten & tarieven",
   description:
-    "Bekijk de trainingspakketten van Janssen Voetbalschool in Velden: techniektraining, jaarpakket en 2-op-1 training. Duidelijke tarieven voor jeugdspelers.",
+    "Bekijk de trainingspakketten van Janssen Voetbalschool in Velden: techniektraining, jaarpakket, 2-op-1 en 1-op-1 (€50 per les).",
   alternates: { canonical: "/pakketten" },
   openGraph: {
     title: "Pakketten & tarieven | Janssen Voetbalschool",

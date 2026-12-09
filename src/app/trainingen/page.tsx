@@ -14,7 +14,7 @@ export const revalidate = 60; // Revalidate every minute
 export const metadata: Metadata = {
   title: "Trainingsdagen & planning",
   description:
-    "Bekijk de planning van onze techniektrainingen in Velden inclusief tijden en locatie (Sportpark Theo Lommen).",
+    "Bekijk de planning van onze techniektrainingen in Velden: 16:00–17:00 (1 op 2), 17:00–18:00 en 18:00–19:00 (3 groepen) op Sportpark Theo Lommen.",
   alternates: { canonical: "/trainingen" },
 };
 
@@ -37,10 +37,10 @@ export default async function TrainingenPage() {
 
   // Fixed values as requested
   const FIXED_TITLE = "Techniektraining";
-  const FIXED_GROUPS = [
-    { name: "Groep 1", time: "15:30 - 16:30" },
-    { name: "Groep 2", time: "16:45 - 17:45" },
-    { name: "Groep 3", time: "18:00 - 19:00" }
+  const FIXED_SLOTS = [
+    { time: "16:00 - 17:00", label: "1 op 2" },
+    { time: "17:00 - 18:00", label: "3 groepen" },
+    { time: "18:00 - 19:00", label: "3 groepen" },
   ];
   const FIXED_LOCATION = "Sportpark Theo Lommen, Schandeloseweg 1a, 5941 CP Velden";
 
@@ -48,7 +48,7 @@ export default async function TrainingenPage() {
     <main style={{ backgroundColor: '#0f0f0f', minHeight: '100vh', color: '#ffffff' }}>
       
       <div style={{ padding: '160px 24px 80px', maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '80px', textAlign: 'center' }}>
+        <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <span style={{
             fontSize: '14px',
             fontWeight: '700',
@@ -61,7 +61,7 @@ export default async function TrainingenPage() {
             Planning
           </span>
           <h1 style={{ 
-            fontSize: 'clamp(3rem, 6vw, 5rem)',
+            fontSize: 'clamp(1.75rem, 8vw, 5rem)',
             fontWeight: '700', 
             letterSpacing: '0.02em',
             lineHeight: '1',
@@ -70,8 +70,39 @@ export default async function TrainingenPage() {
             Trainingsdagen
           </h1>
           <p style={{ marginTop: '24px', fontSize: '20px', color: '#aaaaaa', maxWidth: '600px', margin: '24px auto 0' }}>
-            Bekijk hieronder de geplande data voor onze techniektrainingen.
+            Op elke trainingsdag gelden deze tijden. Daaronder staan de geplande data.
           </p>
+        </div>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '16px',
+          marginBottom: '64px',
+        }}>
+          {FIXED_SLOTS.map((slot) => (
+            <div
+              key={slot.time}
+              style={{
+                backgroundColor: '#1a1a1a',
+                borderRadius: 'var(--radius)',
+                padding: '28px 32px',
+                border: '1px solid rgba(255,255,255,0.05)',
+              }}
+            >
+              <div style={{
+                color: '#D90429',
+                fontSize: '14px',
+                fontWeight: '700',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                marginBottom: '8px',
+              }}>
+                {slot.time}
+              </div>
+              <div style={{ fontSize: '24px', fontWeight: '700' }}>{slot.label}</div>
+            </div>
+          ))}
         </div>
 
         {trainingen.length > 0 ? (
@@ -134,10 +165,10 @@ export default async function TrainingenPage() {
                   fontSize: '15px' 
                 }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    {FIXED_GROUPS.map((group, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ color: '#D90429', fontWeight: '700' }}>{group.name}:</span> 
-                        <span style={{ color: '#ffffff', opacity: 0.9 }}>{group.time}</span>
+                    {FIXED_SLOTS.map((slot) => (
+                      <div key={slot.time} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ color: '#D90429', fontWeight: '700' }}>{slot.time}:</span>
+                        <span style={{ color: '#ffffff', opacity: 0.9 }}>{slot.label}</span>
                       </div>
                     ))}
                   </div>

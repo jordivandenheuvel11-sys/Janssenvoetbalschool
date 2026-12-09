@@ -20,11 +20,11 @@ const highlights = [
   {
     label: "Start",
     value: "6 september",
-    detail: "Nieuw dit seizoen — meld je op tijd aan.",
+    detail: "Nieuw dit seizoen. Meld je op tijd aan.",
   },
   {
     label: "Vorm",
-    value: "Ouder & kind",
+    value: "Ouder en kind",
     detail: "Samen spelen, ontdekken en genieten in de sportzaal.",
   },
   {
@@ -59,106 +59,40 @@ const gallery = [
 
 export default function MiniVoetbalschoolPage() {
   return (
-    <main style={{ backgroundColor: "#0f0f0f", color: "#ffffff", minHeight: "100vh" }}>
-      {/* Hero */}
-      <section
-        className="hero"
-        style={{
-          position: "relative",
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          overflow: "hidden",
-          textAlign: "center",
-          padding: "120px 24px 80px",
-        }}
-      >
-        <img
-          src="/gallery/g4.jpg"
-          alt=""
-          aria-hidden="true"
-          width={1600}
-          height={1067}
-          fetchPriority="high"
-          decoding="async"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            zIndex: 0,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.45)",
-            backgroundImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.8) 100%)",
-            zIndex: 1,
-          }}
-        />
-
-        <div className="container" style={{ position: "relative", zIndex: 2, maxWidth: "820px" }}>
-          <p
-            style={{
-              fontSize: "clamp(1.15rem, 2.5vw, 1.5rem)",
-              fontWeight: 700,
-              letterSpacing: "0.01em",
-              marginBottom: "20px",
-              color: "#ffffff",
-            }}
-          >
-            Janssen Voetbalschool
-          </p>
-          <h1
-            style={{
-              fontSize: "clamp(2.4rem, 7vw, 4.5rem)",
-              fontWeight: 700,
-              letterSpacing: "0.02em",
-              lineHeight: 1.05,
-              margin: "0 0 24px 0",
-              color: "#ffffff",
-            }}
-          >
-            Mini Voetbalschool
+    <main>
+      <section className="hero-split">
+        <div className="hero-copy">
+          <p className="eyebrow">Janssen Voetbalschool</p>
+          <h1 className="heading-1 text-fade">
+            Mini
+            <br />
+            Voetbalschool
           </h1>
-          <p
-            style={{
-              margin: "0 auto 36px",
-              maxWidth: "560px",
-              fontSize: "clamp(1rem, 2.4vw, 1.2rem)",
-              lineHeight: 1.65,
-              color: "rgba(255,255,255,0.9)",
-              fontWeight: 500,
-            }}
-          >
-            Speels ouder-kind voetbal voor kinderen van 3 t/m 5 jaar. Vanaf 6 september in de sportzaal.
+          <p className="body-2">
+            Speels voetbal voor ouder en kind, van 3 t/m 5 jaar. Vanaf 6
+            september in de sportzaal.
           </p>
-          <div className="hero-buttons" style={{ justifyContent: "center" }}>
+          <div className="hero-actions">
             <ContactLink
               href="/contact?onderwerp=Mini%20Voetbalschool"
               type="mini-voetbalschool"
               subject="Mini Voetbalschool"
-              className="btn btn-secondary"
-              style={{
-                padding: "14px 32px",
-                fontSize: "15px",
-                borderRadius: 'var(--radius)',
-                backgroundColor: "#ffffff",
-                color: "#0f0f0f",
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-              }}
+              className="btn btn-primary"
             >
-              Contact
+              Aanmelden voor de Mini
             </ContactLink>
           </div>
         </div>
+        <figure className="hero-figure">
+          <img
+            src="/gallery/g4.jpg"
+            alt="Jonge kinderen met de bal bij Mini Voetbalschool Janssen"
+            width={1600}
+            height={1067}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </figure>
       </section>
 
       {/* Intro + foto */}
@@ -209,29 +143,8 @@ export default function MiniVoetbalschoolPage() {
           }}
         >
           <div style={{ maxWidth: "500px" }}>
-            <span
-              style={{
-                fontSize: "13px",
-                fontWeight: 700,
-                color: "#D90429",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                display: "block",
-                marginBottom: "16px",
-              }}
-            >
-              Nieuw dit seizoen
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                fontWeight: 700,
-                letterSpacing: "0.02em",
-                lineHeight: 1.1,
-                marginBottom: "24px",
-                color: "#0f0f0f",
-              }}
-            >
+            <p className="eyebrow">Nieuw dit seizoen</p>
+            <h2 className="heading-3" style={{ marginBottom: 24 }}>
               De allereerste stappen met de bal.
             </h2>
             <p
@@ -243,8 +156,8 @@ export default function MiniVoetbalschoolPage() {
                 margin: 0,
               }}
             >
-              Mini Voetbalschool Janssen is een speels ouder-kind programma in de sportzaal. Samen
-              ontdekken jullie balgevoel, bewegen en het plezier van voetbal — in een veilige,
+              Mini Voetbalschool Janssen is een speels programma voor ouder en kind in de sportzaal. Samen
+              ontdekken jullie balgevoel, bewegen en het plezier van voetbal, in een veilige,
               kleinschalige setting onder begeleiding van Janssen Voetbalschool.
             </p>
           </div>
@@ -252,77 +165,23 @@ export default function MiniVoetbalschoolPage() {
       </section>
 
       {/* Highlights */}
-      <section style={{ backgroundColor: "#0f0f0f", padding: "100px 24px", position: "relative", zIndex: 20 }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "64px" }}>
-            <span
-              style={{
-                fontSize: "14px",
-                fontWeight: 700,
-                color: "#D90429",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                display: "block",
-                marginBottom: "16px",
-              }}
-            >
-              Het programma
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(2rem, 4.5vw, 3.25rem)",
-                fontWeight: 700,
-                letterSpacing: "0.02em",
-                lineHeight: 1.1,
-                margin: 0,
-              }}
-            >
-              Wat kun je verwachten?
-            </h2>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "40px 32px",
-            }}
-          >
+      <section className="section-block">
+        <div className="container">
+          <p className="eyebrow">Het programma</p>
+          <h2 className="heading-3" style={{ marginBottom: 48 }}>
+            Wat kun je verwachten?
+          </h2>
+          <div className="faq-list">
             {highlights.map((item) => (
-              <div
-                key={item.label}
-                style={{
-                  borderTop: "2px solid #D90429",
-                  paddingTop: "24px",
-                }}
-              >
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "13px",
-                    fontWeight: 800,
-                    color: "#D90429",
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    marginBottom: "10px",
-                  }}
-                >
-                  {item.label}
-                </span>
-                <h3
-                  style={{
-                    fontSize: "1.5rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.01em",
-                    margin: "0 0 12px 0",
-                  }}
-                >
-                  {item.value}
-                </h3>
-                <p style={{ margin: 0, color: "#b0b0b0", fontSize: "15px", lineHeight: 1.6 }}>
+              <article key={item.label} className="faq-row">
+                <h3 className="heading-5">{item.value}</h3>
+                <p className="body-3 muted">
+                  <span className="caption-3" style={{ display: "block", color: "var(--accent)", marginBottom: 8 }}>
+                    {item.label}
+                  </span>
                   {item.detail}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -332,29 +191,8 @@ export default function MiniVoetbalschoolPage() {
       <section style={{ backgroundColor: "#ffffff", padding: "100px 24px 80px", position: "relative", zIndex: 20 }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "56px" }}>
-            <span
-              style={{
-                fontSize: "14px",
-                fontWeight: 700,
-                color: "#D90429",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                display: "block",
-                marginBottom: "16px",
-              }}
-            >
-              Sfeerimpressie
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(2rem, 4.5vw, 3.25rem)",
-                fontWeight: 700,
-                letterSpacing: "0.02em",
-                lineHeight: 1.1,
-                margin: "0 0 16px 0",
-                color: "#0f0f0f",
-              }}
-            >
+            <p className="eyebrow">Sfeerimpressie</p>
+            <h2 className="heading-3" style={{ marginBottom: 16 }}>
               Training bij Janssen
             </h2>
             <p
@@ -421,7 +259,7 @@ export default function MiniVoetbalschoolPage() {
       <FirstTrainingCta
         description="Meld je kind aan voor mijn Mini Voetbalschool. Start vanaf 6 september."
         href="/contact?onderwerp=Mini%20Voetbalschool"
-        ctaLabel="Contact"
+        ctaLabel="Aanmelden voor de Mini"
         type="mini-voetbalschool"
         subject="Mini Voetbalschool"
       />

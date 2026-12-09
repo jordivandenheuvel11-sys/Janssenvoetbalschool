@@ -1,12 +1,10 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import InschrijvingForm from "@/components/InschrijvingForm";
 
 export const metadata: Metadata = {
   title: "Inschrijven",
-  description:
-    "Schrijf je in voor een trainingspakket bij Janssen Voetbalschool in Velden.",
+  description: "Schrijf je in voor een trainingspakket bij Janssen Voetbalschool in Velden.",
   alternates: { canonical: "/inschrijven" },
 };
 
@@ -19,73 +17,36 @@ export default async function InschrijvenPage({ searchParams }: InschrijvenPageP
   const pakket = typeof params.pakket === "string" ? params.pakket : undefined;
 
   return (
-    <main style={{ backgroundColor: "#0f0f0f", color: "#ffffff", minHeight: "100vh" }}>
-      <div style={{ maxWidth: "720px", margin: "0 auto", padding: "140px 24px 100px" }}>
-        <span
-          style={{
-            fontSize: "14px",
-            fontWeight: 700,
-            color: "#D90429",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            display: "block",
-            marginBottom: "20px",
-          }}
-        >
-          Inschrijven
-        </span>
-        <h1
-          style={{
-            fontSize: "clamp(2.25rem, 5vw, 3.5rem)",
-            fontWeight: 700,
-            letterSpacing: "0.02em",
-            lineHeight: 1.1,
-            margin: "0 0 16px 0",
-          }}
-        >
-          Aanmelden voor training
-        </h1>
-        <p style={{ fontSize: "18px", lineHeight: 1.7, color: "#a0a0a0", margin: "0 0 40px 0" }}>
-          Vul je gegevens in. Je inschrijving komt direct binnen in het overzicht van Janssen
-          Voetbalschool.
-        </p>
+    <main>
+      <header className="page-intro">
+        <div className="page-intro-inner">
+          <p className="eyebrow">Inschrijven</p>
+          <h1 className="heading-2 text-fade">Aanmelden voor training</h1>
+          <p className="body-2 muted measure">
+            Vul je gegevens in. Jelte ontvangt je inschrijving en neemt contact op.
+          </p>
 
-        {pakket && (
-          <div
-            style={{
-              backgroundColor: "rgba(217, 4, 41, 0.1)",
-              border: "1px solid rgba(217, 4, 41, 0.2)",
-              borderRadius: 'var(--radius)',
-              padding: "16px 20px",
-              marginBottom: "32px",
-            }}
-          >
-            <span
-              style={{
-                display: "block",
-                fontSize: "12px",
-                fontWeight: 800,
-                color: "#D90429",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                marginBottom: "6px",
-              }}
-            >
-              Geselecteerd pakket
-            </span>
-            <strong style={{ fontSize: "16px", color: "#ffffff" }}>{pakket}</strong>
+          {pakket ? (
+            <p className="body-5" style={{ marginTop: 32 }}>
+              <span className="caption-3" style={{ display: "block", marginBottom: 8 }}>
+                Geselecteerd pakket
+              </span>
+              {pakket}
+            </p>
+          ) : null}
+
+          <div style={{ marginTop: 32 }}>
+            <InschrijvingForm initialPakket={pakket} />
           </div>
-        )}
 
-        <InschrijvingForm initialPakket={pakket} />
-
-        <p style={{ marginTop: "32px", color: "#666", fontSize: "14px" }}>
-          Liever eerst oriënteren?{" "}
-          <Link href="/pakketten" style={{ color: "#ffffff", textDecoration: "underline" }}>
-            Bekijk alle pakketten
-          </Link>
-        </p>
-      </div>
+          <p className="body-5 muted" style={{ marginTop: 32 }}>
+            Liever eerst kijken?{" "}
+            <Link href="/pakketten" className="text-link">
+              Bekijk alle pakketten
+            </Link>
+          </p>
+        </div>
+      </header>
     </main>
   );
 }

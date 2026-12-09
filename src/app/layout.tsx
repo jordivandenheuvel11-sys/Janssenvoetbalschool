@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { preload } from "react-dom";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -11,11 +11,11 @@ import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteUrl } from "@/lib/site";
 
-const montserrat = Montserrat({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   preload: true,
-  weight: ["500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = getSiteUrl();
@@ -82,17 +82,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   // Discover sharp LCP hero poster in the initial document (no JS delay)
-  preload("/hero-studio-glow.jpg", { as: "image", fetchPriority: "high" });
+  preload("/gallery/g1.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <html lang="nl">
-      <body className={montserrat.className}>
+      <body className={manrope.className}>
+        <a className="skip-link" href="#inhoud">
+          Ga naar de inhoud
+        </a>
         <Suspense fallback={null}>
           <ScrollHandler />
         </Suspense>
         <ContactModalProvider>
           <Navbar />
-          {children}
+          <div id="inhoud">{children}</div>
           <WhatsAppButton />
           <Footer />
         </ContactModalProvider>

@@ -1,12 +1,13 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks";
+import TaglineReveal from "@/components/TaglineReveal";
 import HomeOfferSection from "@/components/HomeOfferSection";
 import StickyFeatures from "@/components/StickyFeatures";
 import { BUSINESS, getMapsUrl } from "@/lib/business";
 import { getSiteUrl } from "@/lib/site";
 
-/** Below-fold sections: split JS so hero LCP stays light */
 const PressMentionSection = dynamic(
   () => import("@/components/PressMentionSection"),
 );
@@ -149,13 +150,15 @@ export default function Home() {
       <main>
         <Hero />
         <PressMentionSection />
+        <TaglineReveal />
+        <StickyFeatures />
+        <HowItWorks />
         <HomeOfferSection />
         <AboutUsSection />
-        <StickyFeatures />
         <TrainersSection />
-        <FaqSection limit={5} />
+        <FaqSection limit={6} />
         <FirstTrainingCta
-          description="Vraag een proefles aan — ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
+          description="Vraag een proefles aan. Ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
         />

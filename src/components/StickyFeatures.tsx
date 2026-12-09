@@ -1,13 +1,10 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import { getFullAddressLine } from "@/lib/business";
 
 type StickyFeaturesProps = {
   sectionHeading?: string;
 };
-
-const link: CSSProperties = { color: "#D90429", fontWeight: 700 };
 
 const reasons = [
   {
@@ -18,7 +15,7 @@ const reasons = [
     body: (
       <>
         Bij mij train je niet weg in een grote groep. Ik kijk mee naar jouw
-        aanname, dribbelen, passen en schieten — en stuur gericht bij. Zo groeit
+        aanname, dribbelen, passen en schieten, en stuur gericht bij. Zo groeit
         techniek sneller dan bij alleen clubtraining, of je nu uit Velden, Venlo
         of elders in de gemeente komt.
       </>
@@ -27,18 +24,17 @@ const reasons = [
   {
     title: "Meetbaar resultaat",
     image: "/gallery/g5.jpg",
-    imageAlt:
-      "Techniektraining met meerdere ballen op Sportpark Theo Lommen",
+    imageAlt: "Techniektraining met meerdere ballen op Sportpark Theo Lommen",
     body: (
       <>
         Elke sessie van 60 minuten geef ik een duidelijk doel: beter handelen
-        onder druk, sterker in 1-tegen-1, meer zelfvertrouwen in de wedstrijd.
-        We bouwen door in vaste blokken — zie mijn{" "}
-        <Link href="/pakketten" style={link}>
-          pakketten &amp; tarieven
+        onder druk, sterker in 1 tegen 1, meer zelfvertrouwen in de wedstrijd.
+        We bouwen door in vaste blokken. Zie mijn{" "}
+        <Link href="/pakketten" className="text-link">
+          pakketten en tarieven
         </Link>{" "}
         en de{" "}
-        <Link href="/trainingen" style={link}>
+        <Link href="/trainingen" className="text-link">
           trainingsplanning
         </Link>
         .
@@ -56,7 +52,7 @@ const reasons = [
         serieus maar toegankelijk: duidelijke feedback, veel balcontact en een
         veilige sfeer op {getFullAddressLine()}. Voor de allerjongsten bied ik
         ook de{" "}
-        <Link href="/mini-voetbalschool" style={link}>
+        <Link href="/mini-voetbalschool" className="text-link">
           Mini Voetbalschool
         </Link>{" "}
         (3 t/m 5 jaar).
@@ -65,130 +61,55 @@ const reasons = [
   },
 ];
 
-/**
- * SEO-focused “Waarom”-sectie: crawlable copy + photos, geen kaarten/video-stack.
- */
 export default function StickyFeatures({ sectionHeading }: StickyFeaturesProps) {
   const heading = sectionHeading ?? "Waarom Janssen Voetbalschool?";
 
   return (
     <section
       id="aanpak"
+      className="section section-soft"
       aria-labelledby="waarom-heading"
-      style={{
-        backgroundColor: "#ffffff",
-        padding: "100px 24px",
-        position: "relative",
-        zIndex: 20,
-      }}
     >
-      <div style={{ maxWidth: "1000px", margin: "0 auto 56px" }}>
-        <span
-          style={{
-            fontSize: "13px",
-            fontWeight: 700,
-            color: "#D90429",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            display: "block",
-            marginBottom: "16px",
-          }}
-        >
-          Mijn aanpak
-        </span>
-        <h2
-          id="waarom-heading"
-          style={{
-            fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
-            fontWeight: 700,
-            color: "#0f0f0f",
-            letterSpacing: "0.02em",
-            lineHeight: 1.08,
-            margin: "0 0 20px",
-            maxWidth: "18ch",
-          }}
-        >
-          {heading}
-        </h2>
-      </div>
+      <div className="container">
+        <Reveal style={{ marginBottom: "var(--space-600)" }}>
+          <span className="eyebrow">Mijn aanpak</span>
+          <h2
+            id="waarom-heading"
+            className="heading-3"
+            style={{ marginBottom: "var(--space-200)", maxWidth: "18ch" }}
+          >
+            {heading}
+          </h2>
+          <p
+            className="body-3"
+            style={{ color: "var(--text-secondary)", maxWidth: "40rem" }}
+          >
+            Kleine groepjes, heldere doelen en een trainer die meedenkt over jouw
+            ontwikkeling naast de club.
+          </p>
+        </Reveal>
 
-      <div
-        style={{
-          maxWidth: "1000px",
-          margin: "0 auto",
-          display: "flex",
-          flexDirection: "column",
-          gap: "72px",
-        }}
-      >
-        {reasons.map((reason, index) => {
-          const imageLeft = index % 2 === 0;
-          return (
-            <div
-              key={reason.title}
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: "40px",
-                flexDirection: imageLeft ? "row" : "row-reverse",
-              }}
-            >
-              <div
-                style={{
-                  flex: "1 1 280px",
-                  minWidth: "240px",
-                  maxWidth: "480px",
-                  width: "100%",
-                  position: "relative",
-                  aspectRatio: "4 / 3",
-                  overflow: "hidden",
-                  borderRadius: "var(--radius)",
-                }}
-              >
-                <Image
-                  src={reason.image}
-                  alt={reason.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 480px"
-                  quality={90}
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-              <div
-                style={{
-                  flex: "1 1 260px",
-                  minWidth: "240px",
-                  maxWidth: "380px",
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: "clamp(1.5rem, 3vw, 2rem)",
-                    fontWeight: 700,
-                    letterSpacing: "0.015em",
-                    lineHeight: 1.15,
-                    margin: "0 0 16px",
-                    color: "#0f0f0f",
-                  }}
-                >
-                  {reason.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "17px",
-                    lineHeight: 1.75,
-                    color: "#3a3a3a",
-                    fontWeight: 500,
-                    margin: 0,
-                  }}
-                >
-                  {reason.body}
-                </p>
-              </div>
+        {reasons.map((item, index) => (
+          <Reveal
+            key={item.title}
+            className={`benefit-row${index % 2 === 1 ? " benefit-row--flip" : ""}`}
+          >
+            <div className="benefit-row__media">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          );
-        })}
+            <div className="benefit-row__copy">
+              <h3 className="heading-5">{item.title}</h3>
+              <p className="body-3">{item.body}</p>
+            </div>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

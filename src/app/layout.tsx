@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { preload } from "react-dom";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -11,11 +11,12 @@ import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteUrl } from "@/lib/site";
 
-const montserrat = Montserrat({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   preload: true,
-  weight: ["500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
 });
 
 const siteUrl = getSiteUrl();
@@ -44,7 +45,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  /** Favicon: `app/icon.tsx` + `app/apple-icon.tsx` (PNG) — Google SERP werkt slecht met alleen SVG */
   icons: {
     icon: [{ url: "/icon", sizes: "48x48", type: "image/png" }],
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
@@ -56,7 +56,6 @@ export const metadata: Metadata = {
     description: siteDescription,
     siteName,
     url: "/",
-    /** Raster OG via `app/opengraph-image.tsx` (ImageResponse) — crawlers prefer PNG over SVG */
   },
   twitter: {
     card: "summary_large_image",
@@ -81,18 +80,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Discover sharp LCP hero poster in the initial document (no JS delay)
-  preload("/hero-studio-glow.jpg", { as: "image", fetchPriority: "high" });
+  preload("/gallery/g1.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <html lang="nl">
-      <body className={montserrat.className}>
+      <body className={`${manrope.variable} ${manrope.className}`}>
+        <a href="#main-content" className="skip-link">
+          Ga naar inhoud
+        </a>
         <Suspense fallback={null}>
           <ScrollHandler />
         </Suspense>
         <ContactModalProvider>
           <Navbar />
-          {children}
+          <div id="main-content">{children}</div>
           <WhatsAppButton />
           <Footer />
         </ContactModalProvider>

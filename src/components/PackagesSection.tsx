@@ -1,7 +1,5 @@
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 const packages = [
   {
@@ -9,7 +7,7 @@ const packages = [
     sessions: "10 lessen",
     price: "150",
     priceSuffix: "/ 10 lessen",
-    description: "Een volledig trainingsblok om je spel naar een hoger niveau te tillen.",
+    description: "Een volledig trainingsblok om je spel steviger te maken.",
     features: [
       "Blok van 10 lessen",
       "Persoonlijke aandacht",
@@ -23,7 +21,7 @@ const packages = [
     sessions: "40 lessen",
     price: "500",
     priceSuffix: "/ 40 lessen",
-    description: "Voor spelers die een heel seizoen structureel willen trainen en groeien.",
+    description: "Voor spelers die een heel seizoen structureel willen trainen.",
     features: [
       "Beste prijs per les",
       "40 sessies van 60 min",
@@ -33,11 +31,11 @@ const packages = [
     popular: false,
   },
   {
-    name: "2-op-1 training",
+    name: "2 op 1 training",
     sessions: "per les",
     price: "25",
     priceSuffix: "/ per les",
-    description: "Meer individuele aandacht: 1 trainer met 2 kinderen. Ideaal voor gerichte vooruitgang.",
+    description: "Meer individuele aandacht: 1 trainer met 2 kinderen.",
     features: [
       "1 trainer, 2 kinderen",
       "Meer individuele aandacht",
@@ -50,176 +48,95 @@ const packages = [
 
 type PackagesSectionProps = {
   headingOverride?: string;
-  headingAs?: 'h1' | 'h2';
+  headingAs?: "h1" | "h2";
 };
 
-const PackagesSection = ({ headingOverride, headingAs = 'h2' }: PackagesSectionProps) => {
-  const Heading = headingAs === 'h1' ? 'h1' : 'h2';
+export default function PackagesSection({
+  headingOverride,
+  headingAs = "h2",
+}: PackagesSectionProps) {
+  const Heading = headingAs === "h1" ? "h1" : "h2";
 
   return (
-    <section id="pakketten" style={{
-      padding: '120px 24px',
-      backgroundColor: '#0a0a0a',
-      color: '#ffffff',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      position: 'relative',
-      overflow: 'hidden',
-      scrollMarginTop: '100px'
-    }}>
-      <div style={{ maxWidth: '1200px', width: '100%', position: 'relative', zIndex: 1 }}>
-        <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-          <span
-            style={{
-              fontSize: '14px',
-              fontWeight: '700',
-              color: '#D90429',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              display: 'block',
-              marginBottom: '20px'
-            }}
-          >
-            Trainen & Ontwikkelen
-          </span>
+    <section
+      id="pakketten"
+      className="section section-dark"
+      style={{ scrollMarginTop: 100 }}
+      aria-labelledby="pakketten-heading"
+    >
+      <div className="container">
+        <Reveal style={{ marginBottom: "var(--space-700)", maxWidth: 640 }}>
+          <span className="eyebrow">Trainen en ontwikkelen</span>
           <Heading
-            style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: '700',
-              letterSpacing: '0.02em',
-              lineHeight: '1.1',
-              margin: '0 0 24px 0'
-            }}
+            id="pakketten-heading"
+            className="heading-3"
+            style={{ marginBottom: "var(--space-200)" }}
           >
-            {headingOverride ? (
-              headingOverride
-            ) : (
-              <>
-                Kies jouw <span style={{ color: '#D90429' }}>pakket</span>
-              </>
-            )}
+            {headingOverride ?? "Kies jouw pakket"}
           </Heading>
-          <p
-            style={{
-              fontSize: '18px',
-              color: '#a0a0a0',
-              maxWidth: '600px',
-              margin: '0 auto',
-              lineHeight: '1.6'
-            }}
-          >
-            Investeer in je toekomst op het veld met onze op maat gemaakte trainingstrajecten.
+          <p className="body-3" style={{ color: "rgba(255,255,255,0.65)" }}>
+            Investeer in je ontwikkeling op het veld met trajecten die passen bij
+            jouw tempo.
           </p>
-        </div>
+        </Reveal>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '32px',
-          paddingBottom: '20px'
-        }}>
+        <div className="packages-grid">
           {packages.map((pkg) => (
-            <div
+            <Reveal
               key={pkg.name}
-              style={{
-                backgroundColor: pkg.popular ? '#1a1a1a' : 'rgba(255, 255, 255, 0.03)',
-                borderRadius: 'var(--radius)',
-                padding: '48px 40px',
-                border: pkg.popular ? '2px solid #D90429' : '1px solid rgba(255, 255, 255, 0.05)',
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: pkg.popular ? '0 20px 50px rgba(217, 4, 41, 0.15)' : 'none',
-                transition: 'transform 0.3s ease, border-color 0.3s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-8px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+              className={`package-card${pkg.popular ? " is-popular" : ""}`}
             >
-              {pkg.popular && (
-                <div style={{
-                  position: 'absolute',
-                  top: '24px',
-                  right: '24px',
-                  backgroundColor: '#D90429',
-                  color: '#ffffff',
-                  padding: '4px 12px',
-                  borderRadius: 'var(--radius)',
-                  fontSize: '12px',
-                  fontWeight: '800',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
-                }}>
-                  Meest gekozen
-                </div>
-              )}
-
-              <h3 style={{ fontSize: '24px', fontWeight: '800', marginBottom: '8px' }}>{pkg.name}</h3>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '20px' }}>
-                <span style={{ fontSize: '48px', fontWeight: '700', color: '#ffffff' }}>€{pkg.price}</span>
-                <span style={{ fontSize: '16px', color: '#666', fontWeight: '700' }}>{pkg.priceSuffix}</span>
-              </div>
-
-              <p style={{ color: '#a0a0a0', fontSize: '15px', lineHeight: '1.6', marginBottom: '32px' }}>
-                {pkg.description}
-              </p>
-
-              <div style={{ flex: 1, marginBottom: '40px' }}>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  {pkg.features.map((feature, fIdx) => (
-                    <li key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '15px', color: '#e0e0e0' }}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D90429" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                      {feature}
-                    </li>
+              <div className="package-card__body">
+                {pkg.popular && (
+                  <span
+                    className="caption-3"
+                    style={{
+                      display: "inline-block",
+                      marginBottom: "var(--space-200)",
+                      color: "var(--action-primary)",
+                    }}
+                  >
+                    Meest gekozen
+                  </span>
+                )}
+                <h3 className="heading-6" style={{ marginBottom: "var(--space-75)" }}>
+                  {pkg.name}
+                </h3>
+                <p className="caption-2" style={{ color: "rgba(255,255,255,0.55)" }}>
+                  {pkg.sessions}
+                </p>
+                <p
+                  className="heading-4"
+                  style={{ margin: "var(--space-300) 0 var(--space-75)" }}
+                >
+                  €{pkg.price}
+                  <span className="body-6" style={{ color: "rgba(255,255,255,0.55)" }}>
+                    {" "}
+                    {pkg.priceSuffix}
+                  </span>
+                </p>
+                <p className="body-6" style={{ color: "rgba(255,255,255,0.72)" }}>
+                  {pkg.description}
+                </p>
+                <ul>
+                  {pkg.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
                   ))}
                 </ul>
               </div>
-
-              <Link
-                href={`/inschrijven?pakket=${encodeURIComponent(`${pkg.name} — €${pkg.price} ${pkg.priceSuffix.replace('/ ', '')}`)}`}
-                style={{
-                  backgroundColor: pkg.popular ? '#D90429' : 'transparent',
-                  color: '#ffffff',
-                  border: pkg.popular ? 'none' : '2px solid rgba(255, 255, 255, 0.1)',
-                  padding: '16px',
-                  borderRadius: 'var(--radius)',
-                  textAlign: 'center',
-                  fontWeight: '800',
-                  fontSize: '16px',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s ease'
-                }}
-                onMouseOver={(e) => {
-                  if (pkg.popular) {
-                    e.currentTarget.style.backgroundColor = '#b50322';
-                  } else {
-                    e.currentTarget.style.borderColor = '#ffffff';
-                    e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
-                  }
-                }}
-                onMouseOut={(e) => {
-                  if (pkg.popular) {
-                    e.currentTarget.style.backgroundColor = '#D90429';
-                  } else {
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }
-                }}
-              >
-                Inschrijven
-              </Link>
-            </div>
+              <div className="package-card__cta">
+                <Link
+                  href={`/inschrijven?pakket=${encodeURIComponent(`${pkg.name} — €${pkg.price} ${pkg.priceSuffix.replace("/ ", "")}`)}`}
+                  className="btn btn-secondary"
+                  style={{ width: "100%" }}
+                >
+                  Pakket aanvragen
+                </Link>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default PackagesSection;
+}

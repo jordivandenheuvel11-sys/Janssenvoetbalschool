@@ -242,7 +242,7 @@ export default function Concept1Page() {
                 <li>Je ervaart de aanpak voordat je een pakket kiest</li>
                 <li>Geen blok of jaarpakket nodig om te beginnen</li>
               </ul>
-              <a href="#aanmelden" className={styles.btnCream}>
+              <a href="#aanmelden" className={styles.btnLarge}>
                 Proefles aanvragen
                 <Arrow className={styles.btnIcon} />
               </a>

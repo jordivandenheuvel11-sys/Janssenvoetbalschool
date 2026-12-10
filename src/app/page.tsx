@@ -11,7 +11,7 @@ const CONCEPTS = [
   {
     href: "/concept-1",
     name: "Concept 1 · Puur Lobb's",
-    text: "Speels, luid en zelfverzekerd: één felle merkkleur, grote koppen met een knipoog en een bal die overal terugkomt.",
+    text: "Speels, luid en zelfverzekerd: rood als stevige merkkleur, grote koppen met een knipoog en een bal die overal terugkomt.",
   },
   {
     href: "/concept-2",
@@ -21,7 +21,7 @@ const CONCEPTS = [
   {
     href: "/concept-3",
     name: "Concept 3 · Lobb's meets Veo",
-    text: "Donker, snel en sportief: grote actiebeelden en een aanmelding in vier korte stappen.",
+    text: "Donker, snel en sportief: grote rode vlakken, grote actiebeelden en een aanmelding in vier korte stappen.",
   },
 ];
 

@@ -1,16 +1,18 @@
 /* Concept 1: Puur Lobb's. Eigen tokens, eigen klassen. */
 
 .root {
-  --violet: #5a2bff;
-  --ink: #1b1033;
-  --cream: #fff8e8;
-  --lilac: #ece5ff;
+  --red: #c8161d;
+  --red-deep: #9e1016;
+  --ink: #1a1614;
+  --paper: #f7f2eb;
+  --sand: #ede4d8;
   --white: #ffffff;
-  --focus: #5a2bff;
+  --error: var(--red-deep);
+  --focus: var(--red);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   font-family: var(--c1-font), system-ui, sans-serif;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
   overflow-x: clip;
@@ -173,7 +175,7 @@
   z-index: 100;
   padding: 12px 16px;
   border-radius: 12px;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-weight: 600;
   transition: transform 300ms var(--ease);
@@ -198,8 +200,7 @@
   margin-bottom: 40px;
 }
 
-.btnLarge,
-.btnCream {
+.btnLarge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -214,23 +215,18 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--red);
+  color: var(--white);
   transition:
     transform 500ms var(--ease),
     background-color 300ms var(--ease),
     color 300ms var(--ease);
 }
-.btnCream {
-  background: var(--cream);
-  color: var(--ink);
-}
-.btnLarge:hover,
-.btnCream:hover {
+.btnLarge:hover {
+  background: var(--red-deep);
   transform: translateY(-4px) scale(1.02);
 }
-.btnLarge:active,
-.btnCream:active {
+.btnLarge:active {
   transform: scale(0.98);
 }
 .btnLarge:disabled {
@@ -242,8 +238,7 @@
   height: 24px;
   transition: transform 500ms var(--ease);
 }
-.btnLarge:hover .btnIcon,
-.btnCream:hover .btnIcon {
+.btnLarge:hover .btnIcon {
   transform: translateX(4px);
 }
 
@@ -256,7 +251,7 @@
   display: flex;
   justify-content: center;
   pointer-events: none;
-  --focus: var(--cream);
+  --focus: var(--paper);
 }
 .nav {
   pointer-events: auto;
@@ -265,10 +260,10 @@
   gap: 12px;
   padding: 8px 8px 8px 16px;
   border-radius: 9999px;
-  background: rgba(27, 16, 51, 0.78);
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  color: var(--cream);
+  color: var(--paper);
   position: relative;
   z-index: 2;
 }
@@ -297,15 +292,18 @@
   min-height: 40px;
   padding: 8px 16px;
   border-radius: 9999px;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--red);
+  color: var(--white);
   text-decoration: none;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
-  transition: transform 500ms var(--ease);
+  transition:
+    transform 500ms var(--ease),
+    background-color 300ms var(--ease);
 }
 .navCta:hover {
+  background: var(--red-deep);
   transform: scale(1.04);
 }
 .burger {
@@ -347,10 +345,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(27, 16, 51, 0.96);
+  background: color-mix(in srgb, var(--ink) 96%, transparent);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  color: var(--cream);
+  color: var(--paper);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -396,7 +394,7 @@
   margin-top: 16px;
   padding: 16px 32px;
   border-radius: 9999px;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-size: 1.125rem;
   line-height: 1.75rem;
@@ -427,7 +425,7 @@
   }
   .navLinks a:hover,
   .navLinks a[aria-current="true"] {
-    background: rgba(255, 248, 232, 0.18);
+    background: color-mix(in srgb, var(--paper) 18%, transparent);
   }
   .burger,
   .panel {
@@ -442,10 +440,9 @@
 /* Hero */
 
 .hero {
-  --focus: var(--cream);
   --s: min(78vw, 380px);
-  background: var(--violet);
-  color: var(--cream);
+  background: var(--paper);
+  color: var(--ink);
   padding: 112px 16px 0;
   overflow: hidden;
   display: grid;
@@ -460,14 +457,10 @@
   justify-items: center;
 }
 .hero .display {
-  color: var(--white);
+  color: var(--ink);
 }
 .heroLead {
   max-width: 560px;
-}
-.hero .btnLarge {
-  background: var(--cream);
-  color: var(--ink);
 }
 .proof {
   display: inline-flex;
@@ -504,7 +497,7 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: var(--cream);
+  background: var(--red);
 }
 .heroRing {
   position: absolute;
@@ -513,7 +506,7 @@
   width: calc(var(--s) * 1.14);
   height: calc(var(--s) * 1.14);
   border-radius: 50%;
-  border: 3px dashed rgba(255, 248, 232, 0.55);
+  border: 3px dashed var(--ink);
 }
 .heroKid {
   position: absolute;
@@ -523,13 +516,13 @@
   width: auto;
   transform: translateX(-50%);
   max-width: none;
-  filter: drop-shadow(0 16px 0 rgba(27, 16, 51, 0.18));
+  filter: drop-shadow(0 16px 0 color-mix(in srgb, var(--ink) 18%, transparent));
 }
 .doodle {
   position: absolute;
   width: 56px;
   height: 56px;
-  color: var(--cream);
+  color: var(--red);
   animation: bob 6s var(--ease) infinite alternate;
 }
 .doodleA {
@@ -593,7 +586,7 @@
 /* Fotostrip */
 
 .strip {
-  background: var(--cream);
+  background: var(--sand);
   padding: 32px 0;
   overflow: hidden;
 }
@@ -637,7 +630,7 @@
   gap: 16px;
 }
 .whyItem {
-  background: var(--lilac);
+  background: var(--sand);
   border-radius: 24px;
   padding: 24px;
   display: grid;
@@ -647,7 +640,7 @@
 .whyIcon {
   width: 56px;
   height: 56px;
-  color: var(--violet);
+  color: var(--red);
 }
 @media (min-width: 640px) {
   .whyGrid {
@@ -673,8 +666,8 @@
 /* Tagline */
 
 .taglineSection {
-  --focus: var(--cream);
-  background: var(--violet);
+  --focus: var(--paper);
+  background: var(--ink);
   padding: 80px 16px;
 }
 .tagline {
@@ -688,11 +681,11 @@
   text-wrap: balance;
 }
 .word {
-  color: rgba(255, 248, 232, 0.3);
+  color: color-mix(in srgb, var(--white) 45%, transparent);
   transition: color 500ms var(--ease);
 }
 .word[data-on] {
-  color: var(--cream);
+  color: var(--paper);
 }
 @media (min-width: 768px) {
   .tagline {
@@ -718,7 +711,7 @@
   margin-top: 32px;
 }
 .card {
-  background: var(--lilac);
+  background: var(--sand);
   border-radius: 24px;
   padding: 8px;
   display: grid;
@@ -747,7 +740,7 @@
 .cardIcon {
   width: 48px;
   height: 48px;
-  color: var(--violet);
+  color: var(--red);
 }
 @media (min-width: 768px) {
   .cards {
@@ -758,9 +751,9 @@
 /* Proefles */
 
 .trial {
-  --focus: var(--cream);
+  --focus: var(--paper);
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   padding: 64px 16px 0;
   overflow: hidden;
 }
@@ -797,8 +790,8 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 0 4px rgba(90, 43, 255, 0.35);
+  background: var(--red);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 35%, transparent);
 }
 .trialVisual {
   position: relative;
@@ -813,7 +806,7 @@
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: var(--violet);
+  background: var(--red);
   transform: translateX(-50%);
 }
 .trialKid {
@@ -866,8 +859,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--violet);
-  color: var(--cream);
+  background: var(--red);
+  color: var(--paper);
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 700;
@@ -875,7 +868,7 @@
 }
 .session {
   margin-top: 48px;
-  background: var(--lilac);
+  background: var(--sand);
   border-radius: 24px;
   padding: 24px;
   display: grid;
@@ -903,7 +896,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   font-size: 0.875rem;
   line-height: 1;
   font-weight: 600;
@@ -936,7 +929,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 24px;
-  background: var(--lilac);
+  background: var(--sand);
   transition: transform 500ms var(--ease);
 }
 .member:hover img {
@@ -952,7 +945,7 @@
 /* Tijden */
 
 .when {
-  background: var(--lilac);
+  background: var(--sand);
   padding: 64px 16px;
 }
 .whenInner {
@@ -973,7 +966,7 @@
   background: var(--white);
 }
 .group .caption-3 {
-  color: var(--violet);
+  color: var(--red);
 }
 .place {
   display: flex;
@@ -981,14 +974,15 @@
   align-items: flex-start;
   padding: 24px;
   border-radius: 24px;
-  background: var(--violet);
-  color: var(--cream);
-  --focus: var(--cream);
+  background: var(--ink);
+  color: var(--paper);
+  --focus: var(--paper);
 }
 .placeIcon {
   flex: none;
   width: 48px;
   height: 48px;
+  color: var(--red);
 }
 .textLink {
   display: inline-block;
@@ -1021,23 +1015,23 @@
   padding: 24px;
   border-radius: 24px;
   border: 2px solid var(--ink);
-  background: var(--cream);
+  background: var(--paper);
   transition: transform 500ms var(--ease);
 }
 .package:hover {
   transform: translateY(-4px);
 }
 .packagePop {
-  background: var(--violet);
-  border-color: var(--violet);
-  color: var(--cream);
-  --focus: var(--cream);
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+  --focus: var(--paper);
 }
 .tag {
   justify-self: start;
   padding: 4px 12px;
   border-radius: 9999px;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-size: 0.75rem;
   line-height: 1rem;
@@ -1076,7 +1070,7 @@
   transition: background-color 300ms var(--ease);
 }
 .faqItem[open] {
-  background: var(--lilac);
+  background: var(--sand);
 }
 .faqItem summary {
   display: flex;
@@ -1109,7 +1103,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--violet);
+  background: var(--red);
   transition: transform 500ms var(--ease);
 }
 .faqPlus::after {
@@ -1122,9 +1116,9 @@
 /* Afsluiter */
 
 .final {
-  --focus: var(--cream);
-  background: var(--violet);
-  color: var(--cream);
+  --focus: var(--paper);
+  background: var(--red);
+  color: var(--paper);
   padding: 64px 16px;
 }
 .finalInner {
@@ -1159,9 +1153,9 @@
   text-underline-offset: 4px;
 }
 .finalForm {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
-  --focus: var(--violet);
+  --focus: var(--red);
   border-radius: 24px;
   padding: 24px;
 }
@@ -1193,11 +1187,11 @@
   transition: border-color 300ms var(--ease);
 }
 .field input[aria-invalid="true"] {
-  border-color: #b3261e;
+  border-color: var(--error);
 }
 .fieldError,
 .formError {
-  color: #b3261e;
+  color: var(--error);
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
@@ -1224,9 +1218,9 @@
 /* Voet */
 
 .footer {
-  --focus: var(--cream);
+  --focus: var(--paper);
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   padding: 64px 16px 16px;
   overflow: hidden;
 }
@@ -1255,7 +1249,7 @@
   font-weight: 700;
   font-stretch: 75%;
   text-transform: uppercase;
-  color: var(--violet);
+  color: var(--red);
   text-align: center;
   user-select: none;
 }
@@ -1300,7 +1294,7 @@
     transition: opacity 400ms var(--ease);
   }
   .word {
-    color: var(--cream);
+    color: var(--paper);
     transition: none;
   }
   .doodle {
@@ -1313,7 +1307,6 @@
     overflow-x: auto;
   }
   .btnLarge:hover,
-  .btnCream:hover,
   .package:hover,
   .member:hover img,
   .card:hover .cardImg img {

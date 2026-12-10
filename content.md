@@ -38,6 +38,7 @@ Platte tekst per onderwerp, alfabetisch. Alles wat hier staat komt van de bestaa
 - Eigenaar en hoofdtrainer: Jelte Janssen
 - KvK-nummer: 4218918
 - Website: https://www.janssenvoetbalschool.nl (voorkeur met www)
+- Logo: rood en zwart schild met een voetballer en een bal, tekst "Janssen Voetbalschool" en de slogan "Trainen op jouw niveau". Bestand: /public/logo.png (aangeleverd door de eigenaar op 10 december 2026). De trainingsjassen en trainingskleding van de spelers en trainers dragen hetzelfde schild.
 - BTW-nummer, rekeningnummer en rechtsvorm: [TODO: niet bekend]
 
 ## Contactgegevens

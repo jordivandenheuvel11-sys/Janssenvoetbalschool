@@ -46,6 +46,20 @@ const packages = [
     ],
     popular: false,
   },
+  {
+    name: "1-op-1 training",
+    sessions: "per les",
+    price: "50",
+    priceSuffix: "/ per les",
+    description: "Alle aandacht voor één speler: 1 trainer met 1 kind. Maximale focus op jouw ontwikkeling.",
+    features: [
+      "1 trainer, 1 kind",
+      "Volledige individuele aandacht",
+      "Gericht op jouw doelen",
+      "Flexibel in te plannen",
+    ],
+    popular: false,
+  },
 ];
 
 type PackagesSectionProps = {
@@ -115,7 +129,7 @@ const PackagesSection = ({ headingOverride, headingAs = 'h2' }: PackagesSectionP
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
           gap: '32px',
           paddingBottom: '20px'
         }}>

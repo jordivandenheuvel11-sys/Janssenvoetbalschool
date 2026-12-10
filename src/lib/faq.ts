@@ -106,14 +106,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Train je 1-op-1 of in groepen?",
     parts: [
-      "Ik train in kleine groepjes — met persoonlijke aandacht. Zie ",
-      { href: "/prive-voetbaltraining", label: "privé voetbaltraining" },
+      "Beide. Op de vaste tijden is er 16:00–17:00 een 1-op-2 en daarna twee blokken met 3 groepen. 1-op-1 kan ook, voor €50 per les. Zie ",
+      { href: "/pakketten", label: "pakketten" },
       " en ",
-      {
-        href: "/individuele-techniektraining",
-        label: "individuele techniektraining",
-      },
-      " in Velden, gemeente Venlo (Limburg).",
+      { href: "/trainingen", label: "wanneer trainen" },
+      ".",
     ],
   },
   {

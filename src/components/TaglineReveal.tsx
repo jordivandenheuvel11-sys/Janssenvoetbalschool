@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINES = [
-  "Persoonlijke aandacht op het veld.",
-  "Techniek die blijft hangen.",
+  "Kleine groepjes.",
+  "Echte aandacht.",
+  "Zichtbare groei.",
 ];
 
 export default function TaglineReveal() {
@@ -15,7 +16,8 @@ export default function TaglineReveal() {
     return parts.map((word, wordIndex) => ({
       word,
       key: `${lineIndex}-${wordIndex}`,
-      lineBreakAfter: wordIndex === parts.length - 1 && lineIndex < LINES.length - 1,
+      lineBreakAfter:
+        wordIndex === parts.length - 1 && lineIndex < LINES.length - 1,
     }));
   });
 

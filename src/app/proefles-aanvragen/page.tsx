@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import ContactLink from "@/components/contact/ContactLink";
 import OpenContactOnMount from "@/components/contact/OpenContactOnMount";
@@ -7,7 +6,7 @@ import { BUSINESS, getFullAddressLine } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Proefles aanvragen",
   description:
-    "Vraag een gratis proefles aan bij Janssen Voetbalschool in Velden, gemeente Venlo. Individuele voetbaltraining voor jeugdspelers — ik plan samen met jou een moment in.",
+    "Vraag een proefles aan bij Janssen Voetbalschool in Velden, gemeente Venlo. Individuele voetbaltraining voor jeugdspelers. Ik plan samen met jou een moment in.",
   alternates: { canonical: "/proefles-aanvragen" },
   openGraph: {
     title: "Proefles aanvragen | Janssen Voetbalschool",
@@ -21,81 +20,41 @@ export default function ProeflesAanvragenPage() {
   return (
     <main
       style={{
-        backgroundColor: "#0f0f0f",
-        color: "#ffffff",
+        backgroundColor: "var(--surface-primary)",
+        color: "var(--text-primary)",
         minHeight: "100vh",
       }}
     >
       <OpenContactOnMount type="proefles" subject="Proefles aanvraag" />
       <div
+        className="container"
         style={{
-          padding: "140px 24px 100px",
-          maxWidth: "720px",
-          margin: "0 auto",
+          paddingTop: "calc(var(--space-900) + var(--navbar-offset))",
+          paddingBottom: "var(--space-800)",
+          maxWidth: 720,
         }}
       >
-        <span
-          style={{
-            fontSize: "13px",
-            fontWeight: 700,
-            color: "#D90429",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            display: "block",
-            marginBottom: "16px",
-          }}
-        >
-          Proefles
-        </span>
-        <h1
-          style={{
-            fontSize: "clamp(2.4rem, 5vw, 3.6rem)",
-            fontWeight: 700,
-            letterSpacing: "0.02em",
-            lineHeight: 1.08,
-            margin: "0 0 20px",
-          }}
-        >
+        <span className="eyebrow">Proefles</span>
+        <h1 className="heading-3" style={{ marginBottom: "var(--space-200)" }}>
           Proefles aanvragen
         </h1>
         <p
-          style={{
-            fontSize: "18px",
-            lineHeight: 1.7,
-            color: "rgba(255,255,255,0.72)",
-            margin: "0 0 32px",
-            maxWidth: "36rem",
-          }}
+          className="body-3"
+          style={{ color: "var(--text-secondary)", marginBottom: "var(--space-400)" }}
         >
-          Laat je gegevens achter via het formulier — ik neem contact met je op
-          om de proefles in te plannen op {getFullAddressLine()}.
+          Plan een eerste training bij Janssen Voetbalschool op {getFullAddressLine()}.
+          Ik neem contact met je op via {BUSINESS.telephoneDisplay} of{" "}
+          {BUSINESS.email}.
         </p>
         <ContactLink
           href="/proefles-aanvragen"
           type="proefles"
-          subject="Proefles aanvraag"
-          style={{
-            display: "inline-block",
-            padding: "14px 28px",
-            borderRadius: 'var(--radius)',
-            backgroundColor: "#D90429",
-            color: "#ffffff",
-            fontWeight: 800,
-            textDecoration: "none",
-            marginBottom: "48px",
-          }}
+          className="btn btn-primary btn-lg"
         >
-          Formulier openen
+          Open aanvraagformulier
         </ContactLink>
-        <p
-          style={{
-            margin: 0,
-            fontSize: "15px",
-            color: "rgba(255,255,255,0.5)",
-            lineHeight: 1.6,
-          }}
-        >
-          Trainer {BUSINESS.trainerName} · {BUSINESS.telephoneDisplay}
+        <p className="caption-2" style={{ marginTop: "var(--space-300)", color: "var(--text-muted)" }}>
+          Eerst een proefles. Daarna pas een pakket kiezen.
         </p>
       </div>
     </main>

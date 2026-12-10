@@ -1,13 +1,13 @@
-"use client";
-
 import ContactLink from "@/components/contact/ContactLink";
 import type { ContactAanvraagType } from "@/components/contact/ContactModalContext";
+import SiteImage from "@/components/SiteImage";
+import { GALLERY, type GalleryPhoto } from "@/lib/gallery";
 
 type FirstTrainingCtaProps = {
   description: string;
   href: string;
   ctaLabel: string;
-  imageSrc?: string;
+  photo?: GalleryPhoto;
   type?: ContactAanvraagType;
   subject?: string;
 };
@@ -16,29 +16,15 @@ export default function FirstTrainingCta({
   description,
   href,
   ctaLabel,
-  imageSrc = "/gallery/g1.jpg",
+  photo = GALLERY.action,
   type = "proefles",
   subject,
 }: FirstTrainingCtaProps) {
   return (
     <section className="cta-band" aria-labelledby="eerste-training-heading">
-      <img
-        src={imageSrc}
-        alt=""
-        aria-hidden="true"
-        width={1600}
-        height={1067}
-        loading="lazy"
-        decoding="async"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          zIndex: 0,
-        }}
-      />
+      <div className="cta-band__media" aria-hidden="true">
+        <SiteImage photo={photo} fill sizes="100vw" quality={80} />
+      </div>
       <div className="cta-band__scrim" />
       <div className="container">
         <div className="cta-band__inner" style={{ margin: 0 }}>
@@ -68,6 +54,12 @@ export default function FirstTrainingCta({
           >
             {ctaLabel}
           </ContactLink>
+          <p
+            className="caption-2"
+            style={{ marginTop: "var(--space-300)", color: "rgba(255,255,255,0.55)" }}
+          >
+            Eerst een proefles. Daarna pas een pakket kiezen.
+          </p>
         </div>
       </div>
     </section>

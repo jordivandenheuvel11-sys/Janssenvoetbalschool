@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import FirstTrainingCta from "@/components/FirstTrainingCta";
 import ContactLink from "@/components/contact/ContactLink";
 import Reveal from "@/components/Reveal";
+import SiteImage from "@/components/SiteImage";
+import { GALLERY } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Mini Voetbalschool Janssen",
@@ -33,43 +35,16 @@ const highlights = [
   },
 ];
 
-const gallery = [
-  {
-    src: "/gallery/g1.jpg",
-    alt: "Trainer met jonge spelers tijdens een training van Janssen Voetbalschool",
-  },
-  {
-    src: "/gallery/g4.jpg",
-    alt: "Jonge voetballers in actie op het veld",
-  },
-  {
-    src: "/gallery/g2.jpg",
-    alt: "Jonge speler met bal op het trainingsveld",
-  },
-  {
-    src: "/gallery/g5.jpg",
-    alt: "Concentratie en balgevoel tijdens de training",
-  },
-];
-
 export default function MiniVoetbalschoolPage() {
   return (
     <main style={{ backgroundColor: "var(--surface-inverse)", color: "#ffffff", minHeight: "100vh" }}>
       <section className="hero" aria-labelledby="mini-hero-heading">
         <div className="hero__media" aria-hidden="true">
-          <img
-            src="/gallery/g4.jpg"
-            alt=""
-            width={1600}
-            height={1067}
-            fetchPriority="high"
-            decoding="async"
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
+          <SiteImage photo={GALLERY.action} fill priority sizes="100vw" quality={90} />
           <div className="hero__scrim" />
         </div>
-        <div className="hero__content" style={{ textAlign: "left" }}>
-          <span className="hero__brand">Janssen Voetbalschool</span>
+        <div className="container hero__content">
+          <p className="hero__brand">Janssen Voetbalschool</p>
           <h1 id="mini-hero-heading" className="hero__title hero-heading-gradient">
             Mini Voetbalschool
           </h1>
@@ -91,14 +66,7 @@ export default function MiniVoetbalschoolPage() {
         <div className="container">
           <Reveal className="benefit-row">
             <div className="benefit-row__media">
-              <img
-                src="/about-us-new.webp"
-                alt="Trainingssfeer bij Janssen Voetbalschool"
-                width={1200}
-                height={800}
-                loading="lazy"
-                decoding="async"
-              />
+              <SiteImage photo={GALLERY.waiting} fill sizes="(max-width: 968px) 100vw, 520px" />
             </div>
             <div className="benefit-row__copy">
               <span className="eyebrow">Nieuw dit seizoen</span>
@@ -135,53 +103,13 @@ export default function MiniVoetbalschoolPage() {
         </div>
       </section>
 
-      <section className="section" style={{ background: "var(--surface-secondary)", color: "var(--text-primary)" }}>
-        <div className="container">
-          <Reveal style={{ marginBottom: "var(--space-500)" }}>
-            <span className="eyebrow">Sfeer</span>
-            <h2 className="heading-3">Zo ziet Mini eruit</h2>
-          </Reveal>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "var(--space-300)",
-            }}
-          >
-            {gallery.map((item) => (
-              <Reveal key={item.src}>
-                <div
-                  style={{
-                    position: "relative",
-                    aspectRatio: "4 / 3",
-                    overflow: "hidden",
-                    borderRadius: "var(--radius-2xl)",
-                    background: "var(--surface-inverse-soft)",
-                  }}
-                >
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <FirstTrainingCta
         description="Wil je Mini Voetbalschool uitproberen? Stuur een bericht, dan kijk ik mee naar een passende start."
         href="/contact?onderwerp=Mini%20Voetbalschool"
         ctaLabel="Aanmelden voor Mini"
         type="mini-voetbalschool"
         subject="Mini Voetbalschool"
-        imageSrc="/gallery/g4.jpg"
+        photo={GALLERY.balls}
       />
     </main>
   );

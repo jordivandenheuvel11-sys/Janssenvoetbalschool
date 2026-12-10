@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
         href: "/locatie-sportpark-theo-lommen",
         label: "Sportpark Theo Lommen",
       },
-      " in Velden (gemeente Venlo). Spelers komen uit heel Limburg — zie ",
+      " in Velden (gemeente Venlo). Spelers komen uit heel Limburg. Zie ",
       {
         href: "/voetbaltraining-limburg",
         label: "extra voetbaltraining in Limburg",
@@ -54,7 +54,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question:
-      "Ik wil naast mijn club extra voetbaltraining in Limburg — is dat iets voor mij?",
+      "Ik wil naast mijn club extra voetbaltraining in Limburg, is dat iets voor mij?",
     parts: [
       "Ja. Clubtraining blijft de basis; bij mij krijg je gerichte training in kleine groepjes ernaast. Lees meer over ",
       {
@@ -104,9 +104,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
   },
   {
-    question: "Train je 1-op-1 of in groepen?",
+    question: "Train je 1 op 1 of in groepen?",
     parts: [
-      "Ik train in kleine groepjes — met persoonlijke aandacht. Zie ",
+      "Ik train in kleine groepjes, met persoonlijke aandacht. Zie ",
       { href: "/prive-voetbaltraining", label: "privé voetbaltraining" },
       " en ",
       {
@@ -124,13 +124,13 @@ export const FAQ_ITEMS: FaqItem[] = [
         href: "/individuele-voetbaltrainer-venlo",
         label: "individuele voetbaltrainer in Venlo en Limburg",
       },
-      " — Jelte Janssen van Janssen Voetbalschool.",
+      ". Jelte Janssen van Janssen Voetbalschool.",
     ],
   },
   {
     question: "Wat is het verschil met clubtraining?",
     parts: [
-      "Bij de club train je in een grote groep. Bij mij train je in kleine groepjes met individuele aandacht — zie ook ",
+      "Bij de club train je in een grote groep. Bij mij train je in kleine groepjes met individuele aandacht. Zie ook ",
       {
         href: "/individuele-techniektraining",
         label: "individuele techniektraining",

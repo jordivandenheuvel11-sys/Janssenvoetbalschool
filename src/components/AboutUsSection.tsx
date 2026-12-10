@@ -1,23 +1,22 @@
-import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import SiteImage from "@/components/SiteImage";
+import { GALLERY } from "@/lib/gallery";
 
 export default function AboutUsSection() {
   return (
     <section
       id="mijn-verhaal"
-      className="section"
+      className="section section-soft"
       aria-labelledby="verhaal-heading"
     >
       <div className="container">
         <Reveal className="benefit-row benefit-row--flip">
           <div className="benefit-row__media">
-            <Image
-              src="/about-us-new.webp"
-              alt="Training bij Janssen Voetbalschool"
+            <SiteImage
+              photo={GALLERY.waiting}
               fill
-              sizes="(max-width: 768px) 100vw, 520px"
-              quality={90}
-              style={{ objectFit: "cover" }}
+              sizes="(max-width: 968px) 100vw, 520px"
             />
           </div>
           <div className="benefit-row__copy">
@@ -29,15 +28,19 @@ export default function AboutUsSection() {
             >
               Zelfvertrouwen op het veld
             </h2>
-            <p className="body-3" style={{ color: "var(--text-secondary)" }}>
-              Bij Janssen Voetbalschool geloof ik dat elk kind uit de regio Venlo
-              het verdient om met plezier en zelfverzekerdheid op het veld te
-              staan. Mijn individuele trainingen in Velden (gemeente Venlo) zijn
-              ontworpen om niet alleen de techniek, maar ook het karakter van uw
-              kind te versterken. Door persoonlijke aandacht en gericht maatwerk
-              bouw ik aan een fundament van technische perfectie, waardoor uw kind
-              met trots en overtuiging elke wedstrijd ingaat.
+            <p
+              className="body-3"
+              style={{ color: "var(--text-secondary)", marginBottom: "var(--space-200)" }}
+            >
+              Ik ben Jelte Janssen. Bij Janssen Voetbalschool geloof ik dat elk
+              kind uit de regio Venlo het verdient om met plezier en
+              zelfverzekerdheid te spelen. Mijn trainingen in Velden zijn
+              gemaakt om techniek én karakter te versterken, met persoonlijke
+              aandacht in plaats van een grote groep.
             </p>
+            <Link href="/over-ons" className="text-link body-4">
+              Lees hoe het begon
+            </Link>
           </div>
         </Reveal>
       </div>

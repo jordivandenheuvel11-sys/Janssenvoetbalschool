@@ -1,39 +1,34 @@
 import ContactLink from "@/components/contact/ContactLink";
+import SiteImage from "@/components/SiteImage";
+import { GALLERY } from "@/lib/gallery";
 
 /**
- * Full bleed photo hero: brand, one outcome headline, one supporting line, one CTA.
+ * Full bleed outdoor hero: brand, outcome headline, one CTA, one proof line.
  */
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero__media" aria-hidden="true">
-        <picture>
-          <source
-            type="image/webp"
-            srcSet="/hero-studio-glow.webp 1376w, /hero-studio-glow-1920.webp 1920w"
-            sizes="100vw"
-          />
-          <img
-            src="/hero-studio-glow.jpg"
-            alt=""
-            width={1920}
-            height={1072}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+        <SiteImage
+          photo={GALLERY.huddle}
+          fill
+          priority
+          sizes="100vw"
+          quality={90}
+        />
         <div className="hero__scrim" />
       </div>
 
       <div className="container hero__content">
-        <span className="hero__brand">Janssen Voetbalschool</span>
+        <p className="hero__brand">Janssen Voetbalschool</p>
         <h1 id="hero-heading" className="hero__title hero-heading-gradient">
-          Meer zelfvertrouwen
+          Extra training
           <br />
-          op het veld
+          met echte aandacht
         </h1>
         <p className="hero__sub">
-          Extra voetbaltraining in kleine groepjes naast je club. Voor jeugd uit Limburg, op Sportpark Theo Lommen in Velden.
+          Individuele voetbaltraining in kleine groepjes naast je club. Voor
+          jeugd uit Limburg, op Sportpark Theo Lommen in Velden.
         </p>
         <ContactLink
           href="/proefles-aanvragen"

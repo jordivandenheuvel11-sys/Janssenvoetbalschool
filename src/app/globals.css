@@ -606,7 +606,6 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% center;
 }
 
 .hero__scrim {
@@ -924,13 +923,40 @@ img {
   line-height: 16px;
 }
 
+/* Photo gallery */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-200);
+}
+
+.photo-gallery__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-inverse-soft);
+  aspect-ratio: 4 / 3;
+}
+
+.photo-gallery__item--wide,
+.photo-gallery__item--tall {
+  grid-column: span 1;
+  aspect-ratio: 4 / 3;
+}
+
 /* CTA band */
 .cta-band {
   position: relative;
   overflow: hidden;
-  padding: var(--space-800) var(--space-300);
+  padding: var(--space-800) 0;
   color: #ffffff;
   text-align: left;
+}
+
+.cta-band__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
 .cta-band__scrim {
@@ -987,6 +1013,10 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .photo-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .site-nav__links {
     display: none;
   }
@@ -1004,6 +1034,10 @@ img {
 @media (max-width: 640px) {
   .heading-1 { font-size: 36px; line-height: 40px; }
   .heading-2 { font-size: 30px; line-height: 36px; }
+
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
 
   .trainers-grid {
     display: flex;

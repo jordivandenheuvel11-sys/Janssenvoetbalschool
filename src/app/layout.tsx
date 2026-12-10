@@ -80,7 +80,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  preload("/hero-studio-glow.jpg", { as: "image", fetchPriority: "high" });
+  preload("/gallery/g1.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <html lang="nl">

@@ -13,8 +13,8 @@ const STEPS = [
   },
   {
     index: "03",
-    title: "Groei door in een traject",
-    body: "Kies een blok of jaarpakket. We bouwen door op vaste doelen, zodat vooruitgang zichtbaar wordt in de wedstrijd.",
+    title: "Kies een traject dat past",
+    body: "Na de proefles kies je een blok of jaarpakket. We bouwen door op vaste doelen, zichtbaar in de wedstrijd.",
   },
 ];
 
@@ -22,23 +22,35 @@ export default function HowItWorks() {
   return (
     <section
       id="hoe-het-werkt"
-      className="section section-soft"
+      className="section"
       aria-labelledby="hoe-heading"
     >
       <div className="container">
         <Reveal>
           <span className="eyebrow">Hoe het werkt</span>
-          <h2 id="hoe-heading" className="heading-3" style={{ marginBottom: "var(--space-200)", maxWidth: "16ch" }}>
-            Van aanvraag tot vaste progressie
+          <h2
+            id="hoe-heading"
+            className="heading-3"
+            style={{ marginBottom: "var(--space-200)", maxWidth: "16ch" }}
+          >
+            Van eerste bericht tot vaste progressie
           </h2>
-          <p className="body-3" style={{ color: "var(--text-secondary)", maxWidth: "40rem", marginBottom: "var(--space-600)" }}>
-            Een duidelijke route voor ouders en spelers die naast de club extra willen trainen.
+          <p
+            className="body-3"
+            style={{
+              color: "var(--text-secondary)",
+              maxWidth: "40rem",
+              marginBottom: "var(--space-600)",
+            }}
+          >
+            Een heldere route voor ouders en spelers die naast de club extra
+            willen trainen.
           </p>
         </Reveal>
 
         <div className="steps">
           {STEPS.map((step) => (
-            <Reveal key={step.index} as="div" className="step">
+            <Reveal key={step.index} className="step">
               <span className="step__index">{step.index}</span>
               <h3 className="heading-6">{step.title}</h3>
               <p className="body-6">{step.body}</p>

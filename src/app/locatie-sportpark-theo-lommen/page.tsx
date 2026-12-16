@@ -65,7 +65,7 @@ export default function LocatiePage() {
       </p>
       <h2 style={h2}>Trainingsmomenten</h2>
       <p>
-        Doordeweekse blokken rond 15:30–16:30, 16:45–17:45 en 18:00–19:00. Zie{" "}
+        Doordeweeks: 16:00–17:00 (1 op 2), 17:00–18:00 (3 groepen) en 18:00–19:00 (3 groepen). Zie{" "}
         <Link href="/trainingen" style={link}>
           wanneer trainen
         </Link>{" "}

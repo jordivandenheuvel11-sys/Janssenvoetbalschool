@@ -13,7 +13,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Trainingsdagen en planning",
   description:
-    "Bekijk de planning van onze techniektrainingen in Velden inclusief tijden en locatie (Sportpark Theo Lommen).",
+    "Bekijk de planning van onze techniektrainingen in Velden: 16:00 tot 17:00 (1 op 2), 17:00 tot 18:00 en 18:00 tot 19:00 (3 groepen) op Sportpark Theo Lommen.",
   alternates: { canonical: "/trainingen" },
 };
 
@@ -34,10 +34,10 @@ export default async function TrainingenPage() {
   }
 
   const FIXED_TITLE = "Techniektraining";
-  const FIXED_GROUPS = [
-    { name: "Groep 1", time: "15:30 - 16:30" },
-    { name: "Groep 2", time: "16:45 - 17:45" },
-    { name: "Groep 3", time: "18:00 - 19:00" },
+  const FIXED_SLOTS = [
+    { time: "16:00 tot 17:00", label: "1 op 2" },
+    { time: "17:00 tot 18:00", label: "3 groepen" },
+    { time: "18:00 tot 19:00", label: "3 groepen" },
   ];
   const FIXED_LOCATION =
     "Sportpark Theo Lommen, Schandeloseweg 1a, 5941 CP Velden";
@@ -112,12 +112,12 @@ export default async function TrainingenPage() {
                     gap: "var(--space-75)",
                   }}
                 >
-                  {FIXED_GROUPS.map((group) => (
-                    <p key={group.name} className="body-5" style={{ color: "rgba(255,255,255,0.82)" }}>
+                  {FIXED_SLOTS.map((slot) => (
+                    <p key={slot.time} className="body-5" style={{ color: "rgba(255,255,255,0.82)" }}>
                       <span style={{ color: "var(--action-primary)", fontWeight: 600 }}>
-                        {group.name}:
+                        {slot.time}:
                       </span>{" "}
-                      {group.time}
+                      {slot.label}
                     </p>
                   ))}
                   <p className="body-6" style={{ marginTop: "var(--space-75)", color: "rgba(255,255,255,0.65)" }}>

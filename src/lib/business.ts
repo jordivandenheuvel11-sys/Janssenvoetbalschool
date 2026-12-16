@@ -19,7 +19,7 @@ export const BUSINESS = {
   longitude: 6.16981933,
   /** Training session windows (local time, Europe/Amsterdam) */
   openingHours: [
-    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "15:30", closes: "19:00" },
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "16:00", closes: "19:00" },
   ],
   sameAs: [
     "https://www.instagram.com/janssenvoetbal/",

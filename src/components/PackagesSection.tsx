@@ -44,6 +44,20 @@ const packages = [
     ],
     popular: false,
   },
+  {
+    name: "1 op 1 training",
+    sessions: "per les",
+    price: "50",
+    priceSuffix: "/ per les",
+    description: "Alle aandacht voor één speler: 1 trainer met 1 kind. Maximale focus op jouw ontwikkeling.",
+    features: [
+      "1 trainer, 1 kind",
+      "Volledige individuele aandacht",
+      "Gericht op jouw doelen",
+      "Flexibel in te plannen",
+    ],
+    popular: false,
+  },
 ];
 
 type PackagesSectionProps = {

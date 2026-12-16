@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FirstTrainingCta from "@/components/FirstTrainingCta";
@@ -13,7 +12,7 @@ const omroepUrl =
 export const metadata: Metadata = {
   title: "Over ons — Janssen Voetbalschool",
   description:
-    "Over ons: Jelte Janssen, Rik en Wout van Janssen Voetbalschool. Individuele voetbaltraining in kleine groepjes in Velden & gemeente Venlo.",
+    "Over ons: Jelte Janssen, Rik en Wout van Janssen Voetbalschool. Individuele voetbaltraining in kleine groepjes in Velden en gemeente Venlo.",
   alternates: { canonical: "/over-ons" },
   openGraph: {
     title: "Over ons — Janssen Voetbalschool",
@@ -61,25 +60,6 @@ const orgJsonLd = {
   ],
 };
 
-const h2: CSSProperties = {
-  fontSize: "clamp(1.6rem, 3vw, 2.1rem)",
-  fontWeight: 700,
-  letterSpacing: "0.015em",
-  lineHeight: 1.15,
-  margin: "0 0 16px",
-  color: "#0f0f0f",
-};
-
-const p: CSSProperties = {
-  fontSize: "17px",
-  lineHeight: 1.75,
-  color: "#3a3a3a",
-  fontWeight: 500,
-  margin: "0 0 16px",
-};
-
-const link: CSSProperties = { color: "#D90429", fontWeight: 700 };
-
 export default function OverOnsPage() {
   return (
     <>
@@ -87,31 +67,33 @@ export default function OverOnsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
-      <main style={{ backgroundColor: "#ffffff", color: "#0f0f0f" }}>
+      <main style={{ backgroundColor: "var(--surface-primary)", color: "var(--text-primary)" }}>
         <TrainersSection
           eyebrow="Over ons"
-          heading="Aangenaam."
-          intro="Jelte, Rik en Wout — het team achter de trainingen op Sportpark Theo Lommen."
-          background="#ffffff"
+          heading="Aangenaam"
+          intro="Jelte, Rik en Wout. Het team achter de trainingen op Sportpark Theo Lommen."
+          background="var(--surface-primary)"
           topPadding
           asPageTitle
         />
 
-        <section style={{ backgroundColor: "#f7f7f7", padding: "72px 24px" }}>
-          <div style={{ maxWidth: "720px", margin: "0 auto" }}>
-            <h2 style={h2}>Hoe het begon</h2>
-            <p style={p}>
+        <section className="section section-soft">
+          <div className="container" style={{ maxWidth: 720 }}>
+            <h2 className="heading-4" style={{ marginBottom: "var(--space-200)" }}>
+              Hoe het begon
+            </h2>
+            <p className="body-3" style={{ color: "var(--text-secondary)", marginBottom: "var(--space-200)" }}>
               Ik ben Jelte Janssen. Na jaren jeugdtraining bij IVO Velden wilde
-              ik iets wat in de grote clubgroep vaak mist: échte aandacht per
+              ik iets wat in de grote clubgroep vaak mist: echte aandacht per
               speler. Extra training naast de club, in kleine groepjes, waarin
-              je merkt dat je vooruitgaat — techniek, keuzes onder druk,
+              je merkt dat je vooruitgaat. Techniek, keuzes onder druk,
               zelfvertrouwen. Daarom startte ik Janssen Voetbalschool (KvK{" "}
               {BUSINESS.kvk}) op{" "}
               <a
                 href={getMapsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={link}
+                className="text-link"
               >
                 {getFullAddressLine()}
               </a>
@@ -120,40 +102,40 @@ export default function OverOnsPage() {
                 href={omroepUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={link}
+                className="text-link"
               >
                 Omroep Venlo
               </a>{" "}
               schreef daar al vroeg over.
             </p>
-            <p style={p}>
-              Wat klein begon, groeide mee. Meer ouders en spelers wilden mee —
+            <p className="body-3" style={{ color: "var(--text-secondary)", marginBottom: "var(--space-200)" }}>
+              Wat klein begon, groeide mee. Meer ouders en spelers wilden mee,
               en ik wilde de kwaliteit hoog houden. Daarom trainen Rik en Wout
               nu mee. Samen geven we sessies van 60 minuten, gericht op jouw
-              doelen: sneller handelen, sterker in 1-tegen-1, of meer zekerheid
+              doelen: sneller handelen, sterker in 1 tegen 1, of meer zekerheid
               in de wedstrijd. Naast de school werk ik zelf als hoofdtrainer van
-              FCV JO15-1 en assistent bij VVV-Venlo jeugd — die ervaring nemen
+              FCV JO15-1 en assistent bij VVV-Venlo jeugd. Die ervaring nemen
               we mee naar elke training.
             </p>
-            <p style={{ ...p, marginBottom: 0 }}>
+            <p className="body-3" style={{ color: "var(--text-secondary)", marginBottom: 0 }}>
               Voor de allerjongsten is er de{" "}
-              <Link href="/mini-voetbalschool" style={link}>
+              <Link href="/mini-voetbalschool" className="text-link">
                 Mini Voetbalschool
               </Link>{" "}
               (3 t/m 5 jaar). Bekijk de{" "}
-              <Link href="/pakketten" style={link}>
-                pakketten &amp; tarieven
+              <Link href="/pakketten" className="text-link">
+                pakketten en tarieven
               </Link>{" "}
               of de{" "}
-              <Link href="/trainingen" style={link}>
+              <Link href="/trainingen" className="text-link">
                 trainingsplanning
               </Link>
               . Vragen? Mail{" "}
-              <a href={`mailto:${BUSINESS.email}`} style={link}>
+              <a href={`mailto:${BUSINESS.email}`} className="text-link">
                 {BUSINESS.email}
               </a>{" "}
               of bel{" "}
-              <a href={`tel:${BUSINESS.telephone}`} style={link}>
+              <a href={`tel:${BUSINESS.telephone}`} className="text-link">
                 {BUSINESS.telephoneDisplay}
               </a>
               .
@@ -162,7 +144,7 @@ export default function OverOnsPage() {
         </section>
 
         <FirstTrainingCta
-          description="Vraag een proefles aan — we plannen samen een moment op Sportpark Theo Lommen in Velden."
+          description="Vraag een proefles aan. We plannen samen een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
         />

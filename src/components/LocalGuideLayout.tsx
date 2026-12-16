@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import ContactLink from "@/components/contact/ContactLink";
 import { BUSINESS, getFullAddressLine, getMapsUrl } from "@/lib/business";
@@ -13,10 +12,6 @@ type LocalGuideLayoutProps = {
   related?: LocalGuideRelated[];
 };
 
-/**
- * Shared shell for local SEO support pages — one composition, brand-first H1,
- * NAP + CTA footer. Content stays server-rendered.
- */
 export default function LocalGuideLayout({
   eyebrow,
   title,
@@ -25,160 +20,80 @@ export default function LocalGuideLayout({
   related = [],
 }: LocalGuideLayoutProps) {
   return (
-    <main style={{ backgroundColor: "#ffffff", color: "#0f0f0f", minHeight: "100vh" }}>
-      <header
-        style={{
-          padding: "140px 24px 64px",
-          background:
-            "linear-gradient(165deg, #0a0a0a 0%, #1a1214 55%, #2a0a10 100%)",
-          color: "#ffffff",
-        }}
-      >
-        <div style={{ maxWidth: "720px", margin: "0 auto" }}>
-          <span
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "#D90429",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              display: "block",
-              marginBottom: "16px",
-            }}
-          >
-            {eyebrow}
-          </span>
-          <h1
-            style={{
-              fontSize: "clamp(2.2rem, 5vw, 3.4rem)",
-              fontWeight: 700,
-              letterSpacing: "0.02em",
-              lineHeight: 1.08,
-              margin: "0 0 20px",
-            }}
-          >
-            {title}
-          </h1>
-          <p
-            style={{
-              fontSize: "18px",
-              lineHeight: 1.7,
-              color: "rgba(255,255,255,0.82)",
-              fontWeight: 500,
-              margin: 0,
-              maxWidth: "40rem",
-            }}
-          >
-            {lead}
-          </p>
+    <main style={{ backgroundColor: "var(--surface-primary)", color: "var(--text-primary)", minHeight: "100vh" }}>
+      <header className="page-header">
+        <div className="container">
+          <div className="page-header__inner">
+            <span className="eyebrow">{eyebrow}</span>
+            <h1 className="heading-3 hero-heading-gradient" style={{ marginBottom: "var(--space-200)" }}>
+              {title}
+            </h1>
+            <p className="body-3" style={{ color: "rgba(255,255,255,0.78)", maxWidth: "40rem" }}>
+              {lead}
+            </p>
+          </div>
         </div>
       </header>
 
       <article
+        className="body-3"
         style={{
-          maxWidth: "720px",
+          maxWidth: 720,
           margin: "0 auto",
-          padding: "64px 24px 40px",
-          fontSize: "17px",
-          lineHeight: 1.75,
-          color: "#3a3a3a",
-          fontWeight: 500,
+          padding: "var(--space-700) var(--space-300) var(--space-500)",
+          color: "var(--text-secondary)",
         }}
       >
         {children}
 
         <aside
           style={{
-            marginTop: "56px",
-            paddingTop: "32px",
-            borderTop: "1px solid #e8e8e8",
+            marginTop: "var(--space-600)",
+            paddingTop: "var(--space-400)",
+            borderTop: "1px solid var(--border-subtle)",
           }}
         >
-          <h2
-            style={{
-              fontSize: "1.25rem",
-              fontWeight: 700,
-              letterSpacing: "0.01em",
-              margin: "0 0 12px",
-              color: "#0f0f0f",
-            }}
-          >
-            Locatie &amp; contact
+          <h2 className="heading-6" style={{ marginBottom: "var(--space-100)", color: "var(--text-primary)" }}>
+            Locatie en contact
           </h2>
-          <p style={{ margin: "0 0 8px" }}>
-            <a href={getMapsUrl()} target="_blank" rel="noopener noreferrer" style={{ color: "#D90429", fontWeight: 700 }}>
+          <p style={{ margin: "0 0 var(--space-75)" }}>
+            <a href={getMapsUrl()} target="_blank" rel="noopener noreferrer" className="text-link">
               {getFullAddressLine()}
             </a>
           </p>
-          <p style={{ margin: "0 0 8px" }}>
+          <p style={{ margin: "0 0 var(--space-75)" }}>
             Tel.{" "}
-            <a href={`tel:${BUSINESS.telephone}`} style={{ color: "inherit" }}>
-              {BUSINESS.telephoneDisplay}
-            </a>
+            <a href={`tel:${BUSINESS.telephone}`}>{BUSINESS.telephoneDisplay}</a>
             {" · "}
-            <a href={`mailto:${BUSINESS.email}`} style={{ color: "inherit" }}>
-              {BUSINESS.email}
-            </a>
+            <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
           </p>
-          <p style={{ margin: 0, color: "#6b6b6b", fontSize: "15px" }}>
+          <p className="caption-2" style={{ margin: 0, color: "var(--text-muted)" }}>
             KvK {BUSINESS.kvk} · Trainer {BUSINESS.trainerName}
           </p>
 
-          <div style={{ marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div style={{ marginTop: "var(--space-400)", display: "flex", flexWrap: "wrap", gap: "var(--space-100)" }}>
             <ContactLink
               href="/proefles-aanvragen"
               type="proefles"
-              style={{
-                display: "inline-block",
-                backgroundColor: "#D90429",
-                color: "#ffffff",
-                padding: "14px 22px",
-                borderRadius: 'var(--radius)',
-                fontWeight: 800,
-                textDecoration: "none",
-                fontSize: "14px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-              }}
+              className="btn btn-primary"
             >
               Proefles aanvragen
             </ContactLink>
-            <Link
-              href="/pakketten"
-              style={{
-                display: "inline-block",
-                backgroundColor: "#0f0f0f",
-                color: "#ffffff",
-                padding: "14px 22px",
-                borderRadius: 'var(--radius)',
-                fontWeight: 800,
-                textDecoration: "none",
-                fontSize: "14px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-              }}
-            >
+            <Link href="/pakketten" className="btn" style={{ background: "var(--surface-inverse)", color: "#fff" }}>
               Pakketten
             </Link>
           </div>
         </aside>
 
         {related.length > 0 && (
-          <nav aria-label="Gerelateerd" style={{ marginTop: "48px" }}>
-            <h2
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 800,
-                margin: "0 0 14px",
-                color: "#0f0f0f",
-              }}
-            >
+          <nav aria-label="Gerelateerd" style={{ marginTop: "var(--space-600)" }}>
+            <h2 className="heading-6" style={{ marginBottom: "var(--space-200)", color: "var(--text-primary)" }}>
               Meer over training in de regio
             </h2>
-            <ul style={{ margin: 0, paddingLeft: "1.2em", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <ul style={{ margin: 0, paddingLeft: "1.2em", display: "flex", flexDirection: "column", gap: "var(--space-75)" }}>
               {related.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} style={{ color: "#D90429", fontWeight: 700 }}>
+                  <Link href={r.href} className="text-link">
                     {r.label}
                   </Link>
                 </li>

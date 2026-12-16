@@ -1,17 +1,20 @@
-import React from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
-import HomeOfferSection from "@/components/HomeOfferSection";
-import StickyFeatures from "@/components/StickyFeatures";
+import HowItWorks from "@/components/HowItWorks";
+import TaglineReveal from "@/components/TaglineReveal";
+import ProblemSolution from "@/components/ProblemSolution";
+import BenefitsSection from "@/components/BenefitsSection";
+import OfferSection from "@/components/OfferSection";
 import { BUSINESS, getMapsUrl } from "@/lib/business";
 import { getSiteUrl } from "@/lib/site";
 
-/** Below-fold sections: split JS so hero LCP stays light */
 const PressMentionSection = dynamic(
   () => import("@/components/PressMentionSection"),
 );
 const AboutUsSection = dynamic(() => import("@/components/AboutUsSection"));
 const TrainersSection = dynamic(() => import("@/components/TrainersSection"));
+const PhotoGallery = dynamic(() => import("@/components/PhotoGallery"));
+const PackagesSection = dynamic(() => import("@/components/PackagesSection"));
 const FaqSection = dynamic(() => import("@/components/FaqSection"));
 const FirstTrainingCta = dynamic(() => import("@/components/FirstTrainingCta"));
 
@@ -26,9 +29,9 @@ const homeJsonLd = {
       name: BUSINESS.name,
       legalName: BUSINESS.legalName,
       description:
-        "Extra voetbaltraining in Limburg naast de club: kleine groepjes voor jeugdspelers in Velden, gemeente Venlo. Individuele voetbaltrainer Jelte Janssen op Sportpark Theo Lommen — bereikbaar voor heel Limburg.",
+        "Extra voetbaltraining in Limburg naast de club: kleine groepjes voor jeugdspelers in Velden, gemeente Venlo. Individuele voetbaltrainer Jelte Janssen op Sportpark Theo Lommen.",
       url: siteUrl,
-      image: [`${siteUrl}/trainer-new.webp`, `${siteUrl}/opengraph-image`],
+      image: [`${siteUrl}/gallery/g1.jpg`, `${siteUrl}/opengraph-image`],
       logo: `${siteUrl}/logo.webp`,
       telephone: BUSINESS.telephone,
       email: BUSINESS.email,
@@ -149,13 +152,18 @@ export default function Home() {
       <main>
         <Hero />
         <PressMentionSection />
-        <HomeOfferSection />
+        <TaglineReveal />
+        <ProblemSolution />
+        <BenefitsSection />
+        <HowItWorks />
+        <OfferSection />
         <AboutUsSection />
-        <StickyFeatures />
         <TrainersSection />
-        <FaqSection limit={5} />
+        <PhotoGallery />
+        <PackagesSection />
+        <FaqSection limit={6} />
         <FirstTrainingCta
-          description="Vraag een proefles aan — ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
+          description="Vraag een proefles aan. Ik plan samen met jou een moment op Sportpark Theo Lommen in Velden."
           href="/proefles-aanvragen"
           ctaLabel="Proefles aanvragen"
         />

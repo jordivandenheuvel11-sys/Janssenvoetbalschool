@@ -48,55 +48,33 @@ export default function BlogPostLayout({ post, children }: BlogPostLayoutProps) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header
-        style={{
-          padding: "140px 24px 64px",
-          background:
-            "linear-gradient(165deg, #0a0a0a 0%, #1a1214 55%, #2a0a10 100%)",
-          color: "#ffffff",
-        }}
-      >
-        <div style={{ maxWidth: "720px", margin: "0 auto" }}>
-          <p style={{ margin: "0 0 16px", fontSize: "14px" }}>
-            <Link href="/blog" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>
-              Blog
-            </Link>
-            <span style={{ color: "rgba(255,255,255,0.4)" }}> / </span>
-            <span style={{ color: "#D90429", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "12px" }}>
-              Tips &amp; gidsen
-            </span>
-          </p>
-          <h1
-            style={{
-              fontSize: "clamp(2rem, 5vw, 3.2rem)",
-              fontWeight: 700,
-              letterSpacing: "0.02em",
-              lineHeight: 1.12,
-              margin: "0 0 20px",
-            }}
-          >
-            {post.title}
-          </h1>
-          <p
-            style={{
-              fontSize: "18px",
-              lineHeight: 1.7,
-              color: "rgba(255,255,255,0.85)",
-              fontWeight: 500,
-              margin: "0 0 20px",
-              maxWidth: "42rem",
-            }}
-          >
-            {post.lead}
-          </p>
-          <p style={{ margin: 0, fontSize: "13px", color: "rgba(255,255,255,0.55)" }}>
-            Door {BUSINESS.trainerName} · Bijgewerkt{" "}
-            {new Date(post.dateModified).toLocaleDateString("nl-NL", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}
-          </p>
+      <header className="page-header">
+        <div className="container">
+          <div className="page-header__inner">
+            <p className="body-5" style={{ marginBottom: "var(--space-200)" }}>
+              <Link href="/blog" style={{ color: "rgba(255,255,255,0.7)" }}>
+                Blog
+              </Link>
+              <span style={{ color: "rgba(255,255,255,0.4)" }}> / </span>
+              <span className="eyebrow" style={{ display: "inline", margin: 0 }}>
+                Tips en gidsen
+              </span>
+            </p>
+            <h1 className="heading-3 hero-heading-gradient" style={{ marginBottom: "var(--space-200)" }}>
+              {post.title}
+            </h1>
+            <p className="body-3" style={{ color: "rgba(255,255,255,0.82)", marginBottom: "var(--space-200)", maxWidth: "42rem" }}>
+              {post.lead}
+            </p>
+            <p className="caption-2" style={{ margin: 0, color: "rgba(255,255,255,0.55)" }}>
+              Door {BUSINESS.trainerName} · Bijgewerkt{" "}
+              {new Date(post.dateModified).toLocaleDateString("nl-NL", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+          </div>
         </div>
       </header>
 
@@ -190,7 +168,7 @@ export const h2: React.CSSProperties = {
   color: "#0f0f0f",
 };
 
-export const link: React.CSSProperties = { color: "#D90429", fontWeight: 700 };
+export const link: React.CSSProperties = { color: "var(--action-primary)", fontWeight: 600 };
 
 const ctaPrimary: React.CSSProperties = {
   display: "inline-block",

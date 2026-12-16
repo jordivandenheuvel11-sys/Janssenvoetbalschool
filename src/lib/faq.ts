@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
         href: "/locatie-sportpark-theo-lommen",
         label: "Sportpark Theo Lommen",
       },
-      " in Velden (gemeente Venlo). Spelers komen uit heel Limburg — zie ",
+      " in Velden (gemeente Venlo). Spelers komen uit heel Limburg. Zie ",
       {
         href: "/voetbaltraining-limburg",
         label: "extra voetbaltraining in Limburg",
@@ -54,7 +54,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question:
-      "Ik wil naast mijn club extra voetbaltraining in Limburg — is dat iets voor mij?",
+      "Ik wil naast mijn club extra voetbaltraining in Limburg, is dat iets voor mij?",
     parts: [
       "Ja. Clubtraining blijft de basis; bij mij krijg je gerichte training in kleine groepjes ernaast. Lees meer over ",
       {
@@ -104,9 +104,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
   },
   {
-    question: "Train je 1-op-1 of in groepen?",
+    question: "Train je 1 op 1 of in groepen?",
     parts: [
-      "Beide. Op de vaste tijden is er 16:00–17:00 een 1-op-2 en daarna twee blokken met 3 groepen. 1-op-1 kan ook, voor €50 per les. Zie ",
+      "Beide. Op de vaste tijden is er van 16:00 tot 17:00 een 1 op 2 en daarna twee blokken met 3 groepen. 1 op 1 kan ook, voor €50 per les. Zie ",
       { href: "/pakketten", label: "pakketten" },
       " en ",
       { href: "/trainingen", label: "wanneer trainen" },
@@ -121,13 +121,13 @@ export const FAQ_ITEMS: FaqItem[] = [
         href: "/individuele-voetbaltrainer-venlo",
         label: "individuele voetbaltrainer in Venlo en Limburg",
       },
-      " — Jelte Janssen van Janssen Voetbalschool.",
+      ". Jelte Janssen van Janssen Voetbalschool.",
     ],
   },
   {
     question: "Wat is het verschil met clubtraining?",
     parts: [
-      "Bij de club train je in een grote groep. Bij mij train je in kleine groepjes met individuele aandacht — zie ook ",
+      "Bij de club train je in een grote groep. Bij mij train je in kleine groepjes met individuele aandacht. Zie ook ",
       {
         href: "/individuele-techniektraining",
         label: "individuele techniektraining",

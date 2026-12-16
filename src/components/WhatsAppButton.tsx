@@ -88,11 +88,11 @@ const WhatsAppButton = () => {
       style={{
         position: 'fixed',
         bottom: inset,
-        left: inset,
+        right: inset,
         zIndex: 9999,
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'flex-start',
+        alignItems: 'flex-end',
         gap: 12,
       }}
     >

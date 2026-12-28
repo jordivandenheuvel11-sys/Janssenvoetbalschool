@@ -211,7 +211,7 @@ const Footer = () => {
             KvK {BUSINESS.kvk}
           </p>
           <a 
-            href="https://www.instagram.com/jordivdhvl" 
+            href="https://jordivdheuvel.me" 
             target="_blank" 
             rel="noopener noreferrer" 
             style={{ 
